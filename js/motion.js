@@ -11,20 +11,31 @@
  *   requestPermission()
  *   isSupported()
  *   needsPermission()
+ *   isTracking()
  */
 (function (root) {
   "use strict";
 
-  var SHAKE_THRESHOLD = 22;
-  var SHAKE_COOLDOWN_MS = 1100;
+  // Linear acceleration (gravity-free) threshold in m/s².
+  var SHAKE_ACCEL_THRESHOLD = 2.4;
+  // Delta on accelerationIncludingGravity — iOS WKWebView often only exposes this.
+  var SHAKE_DELTA_THRESHOLD = 11;
+  // Rotation-rate fallback (deg/s sum).
+  var SHAKE_ROTATION_THRESHOLD = 16;
+  var SHAKE_COOLDOWN_MS = 1000;
 
   var listeners = [];
   var started = false;
   var lastShakeAt = 0;
   var boundMotion = null;
+  var lastGrav = null;
 
   function isSupported() {
     return typeof DeviceMotionEvent !== "undefined";
+  }
+
+  function isTracking() {
+    return started;
   }
 
   function needsPermission() {
@@ -69,23 +80,74 @@
   }
 
   function handleDeviceMotion(e) {
-    var a = (e && (e.accelerationIncludingGravity || e.acceleration)) || null;
-    if (!a) return;
-    var ax = a.x || 0;
-    var ay = a.y || 0;
-    var az = a.z || 0;
-    var mag = Math.sqrt(ax * ax + ay * ay + az * az);
+    if (!e) return;
     var now = Date.now();
-    if (mag > SHAKE_THRESHOLD && now - lastShakeAt > SHAKE_COOLDOWN_MS) {
-      lastShakeAt = now;
-      emitShake({
-        ax: ax,
-        ay: ay,
-        az: az,
-        magnitude: mag,
-        at: now,
-        source: "device-motion",
-      });
+    if (now - lastShakeAt <= SHAKE_COOLDOWN_MS) return;
+
+    var a = e.acceleration;
+    if (a && (a.x != null || a.y != null || a.z != null)) {
+      var ax = a.x || 0;
+      var ay = a.y || 0;
+      var az = a.z || 0;
+      var mag = Math.sqrt(ax * ax + ay * ay + az * az);
+      if (mag > SHAKE_ACCEL_THRESHOLD) {
+        lastShakeAt = now;
+        emitShake({
+          ax: ax,
+          ay: ay,
+          az: az,
+          magnitude: mag,
+          at: now,
+          source: "device-motion",
+        });
+        return;
+      }
+    }
+
+    var g = e.accelerationIncludingGravity;
+    if (g && g.x != null) {
+      var gx = g.x || 0;
+      var gy = g.y || 0;
+      var gz = g.z || 0;
+      if (lastGrav) {
+        var dx = gx - lastGrav.x;
+        var dy = gy - lastGrav.y;
+        var dz = gz - lastGrav.z;
+        var delta = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (delta > SHAKE_DELTA_THRESHOLD) {
+          lastShakeAt = now;
+          emitShake({
+            ax: dx,
+            ay: dy,
+            az: dz,
+            magnitude: delta,
+            at: now,
+            source: "device-motion-delta",
+          });
+          lastGrav = { x: gx, y: gy, z: gz };
+          return;
+        }
+      }
+      lastGrav = { x: gx, y: gy, z: gz };
+    }
+
+    var rr = e.rotationRate;
+    if (rr) {
+      var rot =
+        Math.abs(rr.alpha || 0) +
+        Math.abs(rr.beta || 0) +
+        Math.abs(rr.gamma || 0);
+      if (rot > SHAKE_ROTATION_THRESHOLD) {
+        lastShakeAt = now;
+        emitShake({
+          ax: rr.alpha || 0,
+          ay: rr.beta || 0,
+          az: rr.gamma || 0,
+          magnitude: rot,
+          at: now,
+          source: "rotation-rate",
+        });
+      }
     }
   }
 
@@ -115,6 +177,7 @@
         return { ok: false, reason: "permission-denied" };
       }
       boundMotion = handleDeviceMotion;
+      lastGrav = null;
       window.addEventListener("devicemotion", boundMotion, { passive: true });
       started = true;
       return { ok: true };
@@ -126,6 +189,7 @@
       window.removeEventListener("devicemotion", boundMotion);
     }
     boundMotion = null;
+    lastGrav = null;
     started = false;
   }
 
@@ -137,6 +201,7 @@
       requestPermission: requestPermission,
       isSupported: isSupported,
       needsPermission: needsPermission,
+      isTracking: isTracking,
     };
   }
 
@@ -147,6 +212,7 @@
     requestPermission: requestPermission,
     isSupported: isSupported,
     needsPermission: needsPermission,
+    isTracking: isTracking,
     createMotionController: createMotionController,
   };
 })(typeof window !== "undefined" ? window : globalThis);

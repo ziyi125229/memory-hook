@@ -451,11 +451,18 @@
     }
     .shake-hint {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
       margin-top: 4px;
       font-size: 12px;
       color: var(--muted);
+    }
+    .shake-hint-sub {
+      font-size: 10.5px;
+      color: var(--muted-2);
+      line-height: 1.35;
+      text-align: center;
     }
 
     /* Memory Space */
@@ -822,6 +829,12 @@
       font-size: 11px;
       cursor: pointer;
       font-family: inherit;
+      margin: 0 auto;
+      padding: 2px 0 0;
+      display: block;
+    }
+    .btn-motion:not([hidden]) {
+      pointer-events: auto;
     }
     .pinch-hint {
       font-size: 11px;
@@ -911,6 +924,23 @@
       font-family: inherit;
     }
     .clarify-reason { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .frag-delete {
+      margin-top: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.85);
+      color: var(--ink-soft);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .policy-chip {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
     .evidence {
       margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line);
       color: var(--muted); font-size: 11.5px;
@@ -984,10 +1014,20 @@
       .greet h1 { font-size: 22px; }
       .greet p { font-size: 12.5px; margin-top: 4px; }
       .main-top { padding: 2px 4px 0; }
+      .top-right { display: none; }
       .composer-wrap {
         width: 100%;
         margin-top: 10px;
         gap: 6px;
+        transform: translateY(calc(-1 * var(--keyboard-offset, 0px)));
+        transition: transform 0.18s ease;
+      }
+      .voice-draft {
+        max-width: 100%;
+        overflow: hidden;
+      }
+      .voice-actions {
+        flex-wrap: wrap;
       }
       .composer-row { height: 52px; }
       .composer-hint { display: none; } /* replaced by compact “可以这样问” */
@@ -1026,6 +1066,14 @@
         margin-top: 2px;
         font-size: 11.5px;
         opacity: 0.9;
+      }
+      .shake-bar.has-memories {
+        opacity: 0.88;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+      .shake-toast {
+        top: calc(12px + env(safe-area-inset-top, 0px));
       }
 
       /* Memory Space becomes the primary visual region */
@@ -1162,7 +1210,7 @@
       <nav class="side-nav">
         <a class="active" href="#"><span class="ico">◎</span>记忆空间</a>
         <a href="#shelfHistoryWrap"><span class="ico">◷</span>对话记录</a>
-        <a href="#"><span class="ico">▢</span>回收站</a>
+        <a href="#shelfHistoryWrap" id="navTrash"><span class="ico">▢</span>回收站</a>
         <a href="#"><span class="ico">⚙</span>设置</a>
       </nav>
       <div class="side-foot">
@@ -1184,11 +1232,11 @@
     <section class="main">
       <div class="main-top">
         <div class="greet">
-          <h1 id="greetTitle">下午好，Ziyi ☀️</h1>
-          <p>今天，有什么想让我帮你记住的吗？</p>
+          <h1 id="greetTitle">你好</h1>
+          <p id="greetSub">告诉我一件值得以后找回来的事，或问我它现在在哪。</p>
         </div>
         <div class="top-right">
-          <span class="status-pill"><i></i> Memory is ready</span>
+          <span class="status-pill"><i></i> 可以开始</span>
           <div class="bell" aria-hidden="true">🔔</div>
         </div>
       </div>
@@ -1196,12 +1244,12 @@
       <div class="composer-wrap">
         <form class="composer" id="form">
           <div class="composer-row">
-            <input id="memory" type="text" placeholder="告诉我一件你想记住的事…" autocomplete="off" />
-            <button type="button" class="btn-mic" id="mic" title="语音输入">🎙</button>
+            <input id="memory" type="text" placeholder="告诉我一件值得以后找回来的事…" autocomplete="off" enterkeyhint="send" />
+            <button type="button" class="btn-mic" id="mic" title="语音输入（确认后才会记住）">🎙</button>
             <button type="submit" class="btn-send" id="btnSend" title="记住它">✦</button>
           </div>
-          <p class="hook-status" id="hookStatus">✦ Hooking memory...</p>
-          <p class="composer-hint">例如：护照在书房第二个抽屉｜也可以问：我的护照在哪？</p>
+          <p class="hook-status" id="hookStatus">正在记住…</p>
+          <p class="composer-hint">例如：我的护照在妈妈那里｜也可以问：我的护照在哪？</p>
           <div class="voice-draft" id="voiceDraft">
             <p class="hint">语音已填入，可编辑后再记住。</p>
             <div class="voice-actions">
@@ -1213,14 +1261,19 @@
           <p class="error" id="error"></p>
         </form>
         <div class="examples">
-          <div class="examples-label">可以这样问</div>
+          <div class="examples-label">试试这样说</div>
           <div class="chips" id="exampleChips">
-            <button type="button" class="chip" data-text="我的护照放在书房抽屉">🔑 护照在书房抽屉</button>
-            <button type="button" class="chip" data-text="妈妈把我的充电宝拿走了">👤 充电宝被拿走了</button>
-            <button type="button" class="chip" data-text="我上次把红色钥匙放哪了？">🔎 红色钥匙在哪？</button>
+            <button type="button" class="chip" data-text="我的护照在妈妈那里">📝 护照在妈妈那里</button>
+            <button type="button" class="chip" data-text="充电宝借给小王了">🔋 充电宝借给小王</button>
+            <button type="button" class="chip" data-text="我以后都喝美式">☕️ 记住偏好</button>
+            <button type="button" class="chip" data-text="我的红色钥匙在哪？">🔎 红色钥匙在哪？</button>
           </div>
         </div>
-        <div class="shake-hint">📱 摇一摇，看记忆碎片 ✨</div>
+        <div class="shake-hint" id="shakeHint">
+          <span id="shakeHintMain">📱 摇一摇，重新看看记忆碎片</span>
+          <span class="shake-hint-sub" id="shakeHintSub" hidden></span>
+        </div>
+        <button type="button" class="btn-motion" id="btnMotion" hidden>启用摇晃感应</button>
       </div>
 
       <main class="memory-space" id="memorySpace">
@@ -1234,8 +1287,8 @@
         <div id="shelfCurrent" aria-label="Memory fragments"></div>
 
         <div class="shelf-empty" id="shelfEmpty">
-          <p>有什么事，值得留下？</p>
-          <p class="shelf-empty-hint">告诉我一件你想记住的事，它会漂浮在这里。</p>
+          <p>还没有记忆</p>
+          <p class="shelf-empty-hint">在上方输入一件值得以后找回来的事，我会帮你记住。</p>
         </div>
 
         <!-- keep emptyHint for JS clearEmptyHint compatibility -->
@@ -1243,7 +1296,7 @@
 
         <details class="history-drawer" id="shelfHistoryWrap">
           <summary id="shelfHistorySummary">
-            <div class="hist-count">↗ <span id="histCountNum">0</span> 条记忆 · Personal</div>
+            <div class="hist-count">↗ <span id="histCountNum">0</span> 条记忆</div>
             <div class="hist-sub">今天新增</div>
           </summary>
           <ul class="hist-list" id="shelfHistory"></ul>
@@ -1252,7 +1305,6 @@
         <div class="response-dock" id="thread" aria-live="polite"></div>
 
         <div class="shake-bar" id="shakeBar">
-          <button type="button" class="btn-motion" id="btnMotion" hidden>Enable motion</button>
           <button type="button" class="btn-shake" id="btnShake">✦ 再摇一次，重新排列</button>
           <div class="pinch-hint">双指捏合可整理碎片</div>
         </div>
@@ -1261,9 +1313,13 @@
   </div>
 
   <div id="hookFlyerRoot" aria-hidden="true"></div>
-  <div class="shake-toast" id="shakeToast">Your memories are moving…</div>
+  <div class="shake-toast" id="shakeToast">记忆碎片在重新排列…</div>
 
   <script src="./js/motion.js"></script>
+  <script src="./js/voice-native.js"></script>
+  <script src="./js/memory-schema.js"></script>
+  <script src="./js/memory-write-policy.js"></script>
+  <script src="./js/memory-retrieval.js"></script>
   <script>
     const STORAGE_KEY = "memory-hook-v16";
     const CONFIDENCE_OK = 0.75;
@@ -1286,7 +1342,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return [];
         const data = JSON.parse(raw);
-        return Array.isArray(data) ? data : [];
+        const rows = Array.isArray(data) ? data : [];
+        return typeof MemoryHookSchema !== "undefined"
+          ? MemoryHookSchema.normalizeStore(rows)
+          : rows;
       } catch {
         return [];
       }
@@ -1294,6 +1353,13 @@
 
     function persist() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+      if (typeof MemoryHookWritePolicy !== "undefined") {
+        MemoryHookWritePolicy.persistLogs(localStorage);
+      }
+    }
+
+    function isStoredMemory(m) {
+      return !!(m && m.memoryStatus !== "DELETED" && !m.deleted);
     }
 
     function cleanText(text) {
@@ -1680,6 +1746,7 @@
     function isStateEvent(m) {
       return Boolean(
         m &&
+          isStoredMemory(m) &&
           m.object &&
           !m.uncertain &&
           !isVagueObject(m.object) &&
@@ -1745,7 +1812,7 @@
 
     function historyForObject(object, exceptId) {
       return memories
-        .filter((m) => m.object && sameEntity(m.object, object) && m.id !== exceptId)
+        .filter((m) => isStoredMemory(m) && m.object && sameEntity(m.object, object) && m.id !== exceptId)
         .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
     }
 
@@ -1758,7 +1825,11 @@
       });
       const ordered = [...memories]
         .filter(isStateEvent)
-        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+        .sort((a, b) => {
+          const dt = new Date(a.timestamp) - new Date(b.timestamp);
+          if (dt !== 0) return dt;
+          return (Number(a.writeOrder) || 0) - (Number(b.writeOrder) || 0);
+        });
       for (const m of ordered) {
         const key = findStateKey(m.object);
         const prev = currentState[key];
@@ -1768,9 +1839,13 @@
           if (prevMem) {
             prevMem.isCurrent = false;
             prevMem.supersededBy = m.id;
+            if (prevMem.memoryStatus !== "DELETED") {
+              prevMem.memoryStatus = "SUPERSEDED";
+            }
           }
         }
         m.isCurrent = true;
+        if (m.memoryStatus !== "DELETED") m.memoryStatus = "ACTIVE";
         currentState[key] = {
           object: m.object,
           location: m.location,
@@ -1815,7 +1890,7 @@
     }
 
     function looksLikeQuery(text) {
-      return /[？?]|在哪|在哪里|放哪|借给谁|借给别人|哪些|什么了|什么东西/.test(text);
+      return /[？?]|在哪|在哪里|放哪|借给谁|借给别人|哪些|什么了|什么东西|喜欢喝什么|喜欢什么|有哪些待办|待办事项|什么咖啡|什么时候/.test(text);
     }
 
     function parseQuery(text) {
@@ -1972,9 +2047,40 @@
         }
       }
 
+      if (
+        typeof MemoryHookRetrieval !== "undefined" &&
+        !MemoryHookRetrieval.isV1LocationQuery(query, intent)
+      ) {
+        const retrievalIntent = MemoryHookRetrieval.classifyRetrievalIntent(query);
+        if (
+          retrievalIntent.kind === "PROFILE" ||
+          retrievalIntent.kind === "TASK" ||
+          retrievalIntent.kind === "EPISODIC" ||
+          retrievalIntent.kind === "UNKNOWN"
+        ) {
+          const retrieval = MemoryHookRetrieval.retrieveMemories(query, memories, {
+            currentState,
+            helpers: { sameEntity, parseEntity, objectsMatch },
+          });
+          const mapped = retrieval.results
+            .map((row) => memories.find((m) => m.id === row.memoryId))
+            .filter(Boolean);
+          return {
+            intent: Object.assign({}, intent, {
+              retrievalKind: retrieval.intent.kind,
+              retrievalFocus: retrieval.intent.focus,
+            }),
+            results: mapped,
+            current: null,
+            history: [],
+            retrieval,
+          };
+        }
+      }
+
       if (intent.focus === "history" && intent.object) {
         const hist = memories
-          .filter((m) => m.object && sameEntity(m.object, intent.object) && m.isCurrent === false)
+          .filter((m) => isStoredMemory(m) && m.object && sameEntity(m.object, intent.object) && m.isCurrent === false)
           .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
         return {
           intent,
@@ -1987,6 +2093,7 @@
         const yest = memories
           .filter(
             (m) =>
+              isStoredMemory(m) &&
               m.object &&
               sameEntity(m.object, intent.object) &&
               isYesterday(m.timestamp, m.originalText)
@@ -2016,7 +2123,7 @@
         return { intent, results, current: lent[0] || null, history: [] };
       }
       const ranked = memories
-        .filter((m) => !m.uncertain)
+        .filter((m) => isStoredMemory(m) && !m.uncertain)
         .map((m) => ({ m, score: scoreMemory(m, intent) }))
         .filter((x) => x.score > 8)
         .sort((a, b) => b.score - a.score);
@@ -2163,6 +2270,16 @@
     }
 
     function composeQueryResponse(retrieved) {
+      if (retrieved && retrieved.retrieval && typeof MemoryHookRetrieval !== "undefined") {
+        const formatted = MemoryHookRetrieval.formatQueryResponse(retrieved.retrieval);
+        return {
+          answer: formatted.answer,
+          explain: formatted.explain,
+          evidence: retrieved.results && retrieved.results[0] ? retrieved.results[0] : null,
+          isClarify: false,
+          retrieved,
+        };
+      }
       const { intent, results, current, unsure, ambiguous } = retrieved || {};
       const answer = makeAnswer(intent, results, current, { ambiguous }) || UNSURE;
       const explain = buildExplain(retrieved, answer);
@@ -2198,6 +2315,10 @@
       if (/文件夹|文件/.test(s)) return "📁";
       if (/眼镜/.test(s)) return "👓";
       if (/伞/.test(s)) return "☂️";
+      if (/咖啡|美式|拿铁/.test(s)) return "☕️";
+      if (/项目|Memory Hook/i.test(s)) return "📌";
+      if (/周会|会议|任务/.test(s)) return "✅";
+      if (/简洁|详细|周报/.test(s)) return "✍️";
       return "🔑";
     }
 
@@ -2218,6 +2339,7 @@
     const btnMotion = document.getElementById("btnMotion");
     const statCount = document.getElementById("statCount");
     const greetTitle = document.getElementById("greetTitle");
+    const shakeHintSub = document.getElementById("shakeHintSub");
 
     const fragPhysics = new Map();
     const spatialById = new Map();
@@ -2332,6 +2454,13 @@
             ${chips ? `<div class="clarify-choices">${chips}</div>` : ""}
           </div>`;
       }
+      if (explain && explain.kind === "policy_clarify") {
+        return `<div class="bubble">${escapeHtml(text)}</div>
+          <div class="clarify-card">
+            <div class="title">CLARIFY</div>
+            <div class="row">${escapeHtml(explain.reason || "这条信息还不能安全写入。")}</div>
+          </div>`;
+      }
       return `<div class="bubble">${escapeHtml(text)}</div>
         <div class="clarify-card">
           <div class="title">CLARIFY</div>
@@ -2426,6 +2555,69 @@
         return objectsMatch(k, object) || objectsMatch(st.object, object);
       });
       return hit ? snapshot[hit] : null;
+    }
+
+    function writePolicyHelpers(stateSnapshot) {
+      return {
+        sameEntity,
+        objectsMatch,
+        parseEntity,
+        isStateEvent,
+        currentState: stateSnapshot || currentState,
+      };
+    }
+
+    function captureWithPolicy(text, parsedList, options) {
+      if (typeof MemoryHookWritePolicy === "undefined") {
+        return {
+          flow: "fail-closed",
+          decisions: [],
+          results: [],
+          candidates: [],
+          primary: {
+            action: "IGNORE",
+            ruleId: "policy-unavailable",
+            reason: "写入策略模块未加载，已拒绝写入。",
+            policyVersion: "2.1.0",
+            createdAt: new Date().toISOString(),
+            userMessage: "记忆写入策略不可用，这次没有保存。",
+          },
+        };
+      }
+      const outcome = MemoryHookWritePolicy.applyWritePolicy(text, memories, {
+        parsed: parsedList || [],
+        helpers: writePolicyHelpers(currentState),
+        now: options && options.now,
+      });
+      resolveStates();
+      persist();
+      return outcome;
+    }
+
+    function deleteMemoryById(id) {
+      if (!id || typeof MemoryHookWritePolicy === "undefined") return null;
+      const target = memories.find((m) => m.id === id);
+      if (!target) return null;
+      const decision = {
+        id: "d_ui_" + Date.now().toString(36),
+        action: "DELETE",
+        flow: "delete",
+        targetMemoryId: id,
+        memoryType: target.memoryType,
+        ruleId: "delete-ui",
+        reason: "用户在记忆卡片上明确删除该条记忆。",
+        policyVersion: MemoryHookWritePolicy.POLICY_VERSION,
+        createdAt: new Date().toISOString(),
+        inputDigest: "",
+        inputPreview: "ui:delete",
+        userMessage: "已删除这条记忆。",
+      };
+      const result = MemoryHookWritePolicy.executeMemoryDecision(decision, null, memories, {
+        targets: [target],
+      });
+      resolveStates();
+      persist();
+      return result;
     }
 
     function hashStr(s) {
@@ -2708,6 +2900,9 @@
     }
 
     function categoryLabel(m) {
+      if (m.memoryType === "PROFILE" || m.type === "profile") return "画像";
+      if (m.memoryType === "TASK" || m.type === "task") return "任务";
+      if (m.memoryType === "EPISODIC" && !m.location && !m.person) return "事件";
       if (m.person && (m.status === "lent" || m.event === "lend" || m.type === "lending")) return "物品 · 人物";
       if (m.person) return "物品 · 人物";
       if (m.location) return "物品 · 位置";
@@ -2739,11 +2934,16 @@
       });
     }
 
-    function showShakeToast() {
+    function showBriefToast(msg, duration = 1200) {
       if (!shakeToast) return;
+      if (msg) shakeToast.textContent = msg;
       shakeToast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => shakeToast.classList.remove("show"), 1100);
+      toastTimer = setTimeout(() => shakeToast.classList.remove("show"), duration);
+    }
+
+    function showShakeToast() {
+      showBriefToast("记忆碎片在重新排列…", 1100);
     }
 
     function showReshakePill() {
@@ -2899,13 +3099,15 @@
         }
         const res = await motionApi.startMotionTracking({ requestPermission: true });
         if (!res || !res.ok) {
-          errorEl.textContent = "未获得运动权限，可用 Shake 按钮。";
+          errorEl.textContent = "未获得运动权限。可点「重新排列」，或左右滑动记忆空间。";
           return false;
         }
         if (typeof window.addEventListener === "function") {
           window.addEventListener("deviceorientation", onDeviceOrientation, { passive: true });
         }
         if (btnMotion) btnMotion.hidden = true;
+        showBriefToast("摇晃感应已开启，摇一摇试试");
+        updateMotionHints();
         return true;
       } catch (_err) {
         errorEl.textContent = "当前设备无法启用运动感应，请用按钮。";
@@ -2913,12 +3115,39 @@
       }
     }
 
+    function updateMotionHints() {
+      const hasMems = Object.keys(currentState || {}).length > 0;
+      if (shakeBar) shakeBar.classList.toggle("has-memories", hasMems);
+      if (!shakeHintSub) return;
+      if (motionApi && motionApi.needsPermission && motionApi.needsPermission() && btnMotion && !btnMotion.hidden) {
+        shakeHintSub.hidden = false;
+        shakeHintSub.textContent = "首次使用请先点「启用摇晃感应」";
+        return;
+      }
+      if (hasMems) {
+        shakeHintSub.hidden = false;
+        const tracking = motionApi && motionApi.isTracking && motionApi.isTracking();
+        shakeHintSub.textContent = tracking
+          ? "也可点下方「重新排列」，或左右滑动记忆空间"
+          : "未开启摇晃也没关系：点「重新排列」，或左右滑动记忆空间";
+        return;
+      }
+      shakeHintSub.hidden = true;
+      shakeHintSub.textContent = "";
+    }
+
+    function ensureMotionPermissionFromGesture() {
+      if (!motionApi || !motionApi.isSupported()) return Promise.resolve(false);
+      if (motionApi.isTracking && motionApi.isTracking()) return Promise.resolve(true);
+      if (motionApi.needsPermission && motionApi.needsPermission()) return enableMotionPermission();
+      return motionApi.startMotionTracking({ requestPermission: true }).then((res) => Boolean(res && res.ok));
+    }
+
     function setupMotionUi() {
       if (!motionApi) return;
 
       motionApi.onShake((payload) => {
         lastMotion = Date.now();
-        showShakeToast();
         if (payload && typeof payload.ax === "number") {
           impulseFromMotion(payload.ax, payload.ay || 0);
         } else {
@@ -2926,9 +3155,13 @@
         }
       });
 
+      const shakeHint = document.getElementById("shakeHint");
+      shakeHint?.addEventListener("click", () => ensureMotionPermissionFromGesture());
+
       if (motionApi.needsPermission() && btnMotion) {
         btnMotion.hidden = false;
         btnMotion.addEventListener("click", () => enableMotionPermission());
+        updateMotionHints();
         return;
       }
 
@@ -2937,6 +3170,7 @@
         if (res && res.ok && typeof window.addEventListener === "function") {
           window.addEventListener("deviceorientation", onDeviceOrientation, { passive: true });
         }
+        updateMotionHints();
       });
     }
 
@@ -2954,7 +3188,35 @@
       });
     }
 
+    function setupMobileKeyboard() {
+      if (!isCompactLayout() || !window.visualViewport || !form) return;
+      const syncKeyboardInset = () => {
+        const inset = Math.max(
+          0,
+          window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop
+        );
+        document.documentElement.style.setProperty("--keyboard-offset", inset + "px");
+      };
+      window.visualViewport.addEventListener("resize", syncKeyboardInset);
+      window.visualViewport.addEventListener("scroll", syncKeyboardInset);
+      input?.addEventListener("focus", () => {
+        syncKeyboardInset();
+        setTimeout(() => {
+          try { form.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (_e) {}
+        }, 80);
+      });
+      input?.addEventListener("blur", () => {
+        document.documentElement.style.setProperty("--keyboard-offset", "0px");
+      });
+    }
+
     function fragmentStateLabel(m) {
+      if (m.memoryType === "PROFILE" || m.type === "profile") {
+        return m.predicate === "named" ? `叫 ${m.objectValue || m.object}` : `偏好 · ${m.objectValue || m.object || ""}`;
+      }
+      if (m.memoryType === "TASK" || m.type === "task") {
+        return m.objectValue ? `时间 · ${m.objectValue}` : "任务";
+      }
       if (m.person) {
         if (m.status === "lent" || m.event === "lend" || m.type === "lending") return `借给 · ${m.person}`;
         if (m.status === "with_person" || m.event === "possession_transfer" || m.type === "possession") {
@@ -2992,7 +3254,7 @@
     function setHooking(on, label) {
       if (form) form.classList.toggle("hooking", Boolean(on));
       if (hookStatus) {
-        hookStatus.textContent = label || "✦ Hooking memory...";
+        hookStatus.textContent = label || "正在记住…";
         hookStatus.classList.toggle("show", Boolean(on));
       }
     }
@@ -3119,12 +3381,19 @@
     function renderShelf() {
       const currents = Object.values(currentState || {});
       const currentIds = new Set(currents.map((s) => s.memoryId));
-      const currentMems = currents
-        .map((s) => memories.find((m) => m.id === s.memoryId))
-        .filter(Boolean)
-        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+      const stateMems = currents
+        .map((s) => memories.find((m) => m.id === s.memoryId && isStoredMemory(m)))
+        .filter(Boolean);
+      const extraActive = memories.filter((m) => {
+        if (!isStoredMemory(m) || m.uncertain || currentIds.has(m.id)) return false;
+        if (m.memoryStatus && m.memoryStatus !== "ACTIVE") return false;
+        return m.memoryType === "PROFILE" || m.memoryType === "TASK" || m.type === "profile" || m.type === "task";
+      });
+      const currentMems = [...stateMems, ...extraActive].sort(
+        (a, b) => new Date(b.timestamp || b.updatedAt) - new Date(a.timestamp || a.updatedAt)
+      );
       const historyMems = memories
-        .filter((m) => m.object && !m.uncertain && !currentIds.has(m.id))
+        .filter((m) => isStoredMemory(m) && m.object && !m.uncertain && !currentIds.has(m.id) && extraActive.indexOf(m) < 0)
         .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
       shelfEmpty.style.display = currentMems.length ? "none" : "block";
@@ -3184,6 +3453,7 @@
                 <div class="detail">
                   <div>${escapeHtml(m.object)} → ${escapeHtml(loc)}</div>
                   <div style="margin-top:4px">${hist.length ? hist.join("<br/>") : "还没有历史变化。"}</div>
+                  <button type="button" class="frag-delete" data-delete-id="${escapeHtml(m.id)}">删除这条记忆</button>
                 </div>
               </div>
             </div>
@@ -3199,7 +3469,6 @@
       const n = currentMems.length;
       const histCountNum = document.getElementById("histCountNum");
       if (histCountNum) histCountNum.textContent = String(n);
-      // Keep summary structure; only update list on open.
       shelfHistory.innerHTML = historyMems.length
         ? historyMems.map((m) => {
             const loc = m.location
@@ -3208,6 +3477,7 @@
             return `<li class="hist-item">${escapeHtml(m.object)} → ${escapeHtml(loc)} · ${escapeHtml(relativeTime(m.timestamp))}</li>`;
           }).join("")
         : `<li class="hist-item hist-empty">还没有历史变化。</li>`;
+      updateMotionHints();
     }
 
     function highlightEntity(entity) {
@@ -3269,7 +3539,7 @@
       input.value = "";
       dismissVoiceDraft();
       errorEl.textContent = "";
-      if (listening && recognition) { try { recognition.stop(); } catch (_e) {} }
+      if (listening && voiceCtrl) voiceCtrl.stop();
     }
     function getComposerText() { return String(input.value || "").trim(); }
 
@@ -3290,19 +3560,52 @@
           runQuery(text);
           return;
         }
-        // Capture path: Memory Space is primary feedback — no chat column.
+        // Capture path: Memory Write Policy decides WRITE / UPDATE / CLARIFY / IGNORE / DELETE.
         closeEphemeralPanel();
         thread.innerHTML = "";
-        setHooking(true, "✦ Hooking memory...");
-        const beforeState = JSON.parse(JSON.stringify(currentState || {}));
+        setHooking(true, "正在记住…");
         const list = await understandMemories(text);
-        list.forEach((memory) => memories.unshift(memory));
-        resolveStates();
-        persist();
+        const outcome = captureWithPolicy(text, list);
         input.value = "";
+        const primary = outcome.primary;
+        const written = (outcome.results || []).map((r) => r.memory).filter(Boolean);
+
+        if (outcome.flow === "fail-closed" || (primary && primary.ruleId === "policy-unavailable")) {
+          setHooking(false);
+          errorEl.textContent = (primary && primary.userMessage) || "记忆写入策略不可用，这次没有保存。";
+          render();
+          return;
+        }
+
+        if (primary && primary.action === "CLARIFY") {
+          setHooking(false);
+          appendUser(text);
+          appendAi(
+            clarifyCardHtml(primary.clarifyQuestion || captureAsk(text), {
+              kind: "policy_clarify",
+              reason: primary.reason,
+            })
+          );
+          render();
+          return;
+        }
+
+        if (primary && primary.action === "DELETE") {
+          setHooking(false);
+          showBriefToast(primary.userMessage || "✓ 已删除");
+          render();
+          return;
+        }
+
+        if (primary && primary.action === "IGNORE") {
+          setHooking(false);
+          showBriefToast(primary.userMessage || "这次先不写入长期记忆");
+          render();
+          return;
+        }
 
         const first = list[0];
-        if (!first || first.uncertain || list.every((m) => m.uncertain || !m.object)) {
+        if (!written.length && (!first || first.uncertain || list.every((m) => m.uncertain || !m.object))) {
           setHooking(false);
           appendUser(text);
           appendAi(clarifyCardHtml(captureAsk(first && first.originalText)));
@@ -3310,27 +3613,13 @@
           return;
         }
 
-        const valid = list.filter((x) => x.object && !x.uncertain);
-        let updated = [];
-        let created = [];
-        for (const m of valid) {
-          const prev = findPrevStateSnapshot(m.object, beforeState);
-          if (!prev) { created.push(m); continue; }
-          const prevLoc = prev.location ? locationAnswer(prev.location) : "";
-          const nextLoc = m.location ? locationAnswer(m.location) : "";
-          const locChanged = prevLoc && nextLoc && prevLoc !== nextLoc;
-          const personChanged =
-            (prev.person || "") !== (m.person || "") ||
-            (prev.status || "") !== (m.status || "");
-          const lendChanged = prev.status !== m.status || prev.person !== m.person;
-          if (locChanged || lendChanged || personChanged) updated.push(m);
-          else created.push(m);
-        }
+        const updated = written.filter((_, i) => outcome.decisions[i] && outcome.decisions[i].action === "UPDATE");
+        const created = written.filter((_, i) => outcome.decisions[i] && outcome.decisions[i].action === "WRITE");
 
         await wait(480);
 
         if (updated.length) {
-          setHooking(true, "✦ Updating memory...");
+          setHooking(true, "正在更新…");
           await wait(280);
           setHooking(false);
           const ids = updated
@@ -3338,11 +3627,12 @@
             .filter(Boolean);
           markSpaceFeedback({ pulseIds: ids.length ? ids : updated.map((m) => m.id) });
           highlightEntity(updated[0].object);
+          showBriefToast(primary && primary.userMessage ? `✓ ${primary.userMessage}` : `✓ 已更新：${updated[0].object}`);
         } else if (created.length) {
-          // Primary: Hook → Fragment → Fly → Land → Float
           const lead = created[0];
           await playHookFlyIn(lead);
           setHooking(false);
+          showBriefToast(primary && primary.userMessage ? `✓ ${primary.userMessage}` : `✓ 已记住：${lead.object}`);
           for (const m of created.slice(1)) {
             const id = resolveCurrentMemoryId(m.object, m.id);
             markSpaceFeedback({ enterIds: [id] });
@@ -3378,6 +3668,17 @@
     });
 
     shelfCurrent.addEventListener("click", (e) => {
+      const del = e.target.closest(".frag-delete");
+      if (del) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = del.getAttribute("data-delete-id");
+        const result = deleteMemoryById(id);
+        expandedFragId = null;
+        showBriefToast(result && result.deletedIds && result.deletedIds.length ? "✓ 已删除这条记忆" : "没有找到要删除的记忆");
+        render();
+        return;
+      }
       const frag = e.target.closest(".frag");
       if (!frag) return;
       const id = frag.dataset.id;
@@ -3385,7 +3686,23 @@
       renderShelf();
     });
 
-    btnShake?.addEventListener("click", () => triggerMemoryRediscovery(1));
+    document.getElementById("navTrash")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      const deleted = memories.filter((m) => m.memoryStatus === "DELETED" || m.deleted);
+      showBriefToast(deleted.length ? `回收站里有 ${deleted.length} 条已删除记忆` : "回收站是空的");
+      const drawer = document.getElementById("shelfHistoryWrap");
+      if (drawer) drawer.open = true;
+      shelfHistory.innerHTML = deleted.length
+        ? deleted
+            .map((m) => `<li class="hist-item">已删除 · ${escapeHtml(m.object || m.subject || m.id)} · ${escapeHtml(relativeTime(m.updatedAt || m.timestamp))}</li>`)
+            .join("")
+        : `<li class="hist-item hist-empty">回收站是空的。</li>`;
+    });
+
+    btnShake?.addEventListener("click", async () => {
+      await ensureMotionPermissionFromGesture();
+      triggerMemoryRediscovery(1);
+    });
 
     let dragStartX = null, dragStartT = 0;
     memorySpace?.addEventListener("pointerdown", (e) => {
@@ -3420,23 +3737,19 @@
     if (greetTitle) {
       const h = new Date().getHours();
       const hello = h < 11 ? "早上好" : h < 18 ? "下午好" : "晚上好";
-      const sun = h < 18 ? "☀️" : "🌙";
-      greetTitle.textContent = `${hello}，Ziyi ${sun}`;
+      greetTitle.textContent = hello;
+    }
+
+    if (typeof MemoryHookWritePolicy !== "undefined") {
+      MemoryHookWritePolicy.loadLogs(localStorage);
     }
 
     setupMotionUi();
+    updateMotionHints();
     setupPointerParallax();
+    setupMobileKeyboard();
     render();
 
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let recognition = null;
-    let listening = false;
-
-    function startListening() {
-      if (!recognition) return;
-      try { recognition.start(); }
-      catch (err) { errorEl.textContent = "无法开始录音：" + err.message; }
-    }
     function enterVoiceDraft(transcript) {
       input.value = transcript;
       setVoiceDraftActive(true);
@@ -3445,65 +3758,83 @@
       try { input.setSelectionRange(input.value.length, input.value.length); } catch (_e) {}
     }
 
-    if (!SpeechRecognition) {
-      micBtn.disabled = true;
-      micBtn.title = "当前浏览器不支持 Web Speech API，请用 Chrome / Edge";
-    } else {
-      recognition = new SpeechRecognition();
-      recognition.lang = "zh-CN";
-      recognition.interimResults = true;
-      recognition.continuous = false;
-      recognition.maxAlternatives = 1;
-      recognition.onstart = () => {
-        listening = true;
-        micBtn.classList.add("listening");
-        micBtn.textContent = "…";
-        errorEl.textContent = "";
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let voiceCtrl = null;
+    let listening = false;
+
+    function mapVoiceError(code) {
+      const map = {
+        "not-allowed": "没有麦克风或语音识别权限。可在系统设置中开启，或改用文字输入。",
+        "service-not-allowed": "语音识别暂不可用。请检查权限与网络，或改用文字输入。",
+        "no-speech": "没听到声音，请再说一次。",
+        "audio-capture": "找不到麦克风，请改用文字输入。",
+        "network": "语音识别需要网络。请检查连接，或改用文字输入。",
+        "aborted": "",
       };
-      recognition.onresult = (event) => {
-        let transcript = "";
-        let allFinal = true;
-        for (let i = 0; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript;
-          if (!event.results[i].isFinal) allFinal = false;
+      return map[code] || (code ? "语音识别失败，请重试或改用文字输入。" : "");
+    }
+
+    function setupVoiceInput() {
+      if (typeof MemoryHookVoice === "undefined" || !MemoryHookVoice.createVoiceController) {
+        micBtn.disabled = true;
+        micBtn.title = "当前环境不支持语音输入，请使用文字输入";
+        return;
+      }
+      voiceCtrl = MemoryHookVoice.createVoiceController({
+        onStart: () => {
+          listening = true;
+          micBtn.classList.add("listening");
+          micBtn.textContent = "…";
+          errorEl.textContent = "";
+        },
+        onPartial: (text) => {
+          input.value = text;
+        },
+        onFinal: (text) => {
+          enterVoiceDraft(text);
+        },
+        onError: (code) => {
+          const msg = mapVoiceError(code);
+          if (msg) errorEl.textContent = msg;
+        },
+        onEnd: () => {
+          listening = false;
+          micBtn.classList.remove("listening");
+          micBtn.textContent = "🎙";
+        },
+      });
+      if (!voiceCtrl || !voiceCtrl.isAvailable()) {
+        micBtn.disabled = true;
+        micBtn.title = "当前环境不支持语音输入，请使用文字输入";
+        return;
+      }
+      micBtn.addEventListener("click", async () => {
+        await ensureMotionPermissionFromGesture();
+        if (listening) {
+          voiceCtrl.stop();
+          return;
         }
-        const text = transcript.trim();
-        input.value = text;
-        if (allFinal && text) enterVoiceDraft(text);
-      };
-      recognition.onerror = (event) => {
-        const map = {
-          "not-allowed": "没有麦克风权限，请在浏览器设置里允许。",
-          "no-speech": "没听到声音，请再说一次。",
-          "audio-capture": "找不到麦克风。",
-          "network": "语音识别需要网络，请检查连接。",
-        };
-        errorEl.textContent = map[event.error] || "语音识别失败：" + event.error;
-      };
-      recognition.onend = () => {
-        listening = false;
-        micBtn.classList.remove("listening");
-        micBtn.textContent = "🎙";
-      };
-      micBtn.addEventListener("click", () => {
-        if (!recognition) return;
-        if (listening) { recognition.stop(); return; }
-        startListening();
+        voiceCtrl.start();
       });
       voiceRetryBtn?.addEventListener("click", () => {
         input.value = "";
         dismissVoiceDraft();
         errorEl.textContent = "";
-        if (listening && recognition) { try { recognition.stop(); } catch (_e) {} }
-        setTimeout(() => startListening(), 120);
+        if (listening && voiceCtrl) voiceCtrl.stop();
+        setTimeout(() => voiceCtrl && voiceCtrl.start(), 160);
       });
-      voiceCancelBtn?.addEventListener("click", () => cancelVoiceDraft());
+      voiceCancelBtn?.addEventListener("click", () => {
+        if (listening && voiceCtrl) voiceCtrl.stop();
+        cancelVoiceDraft();
+      });
       voiceConfirmBtn?.addEventListener("click", () => {
         const text = getComposerText();
         if (!text) { errorEl.textContent = "请先确认或编辑识别结果。"; return; }
         form.requestSubmit();
       });
     }
+
+    setupVoiceInput();
 
     input.addEventListener("input", () => {
       form.classList.toggle("expanded", Boolean(input.value.trim()) || voiceDraftActive);

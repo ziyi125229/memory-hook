@@ -1,0 +1,3339 @@
+{
+  "generatedBy": "memory-evaluation.mjs",
+  "comparable": {
+    "datasetVersion": "2.3.0",
+    "retrievalVersion": "2.2.0",
+    "evalVersion": "2.3.0",
+    "counts": {
+      "total": 140,
+      "development": 96,
+      "holdout": 44,
+      "byCategory": {
+        "PROFILE": 24,
+        "TASK": 22,
+        "STATE": 24,
+        "EPISODIC": 16,
+        "EMPTY": 20,
+        "LIFECYCLE": 18,
+        "LEGACY": 16
+      }
+    },
+    "metrics": {
+      "all": {
+        "samples": 140,
+        "failures": 51,
+        "recallAt1": {
+          "value": 0.5728155339805825,
+          "display": "57.3%",
+          "numer": 59,
+          "denom": 103
+        },
+        "recallAt3": {
+          "value": 0.6699029126213593,
+          "display": "67.0%",
+          "numer": 69,
+          "denom": 103
+        },
+        "mrr": {
+          "value": 0.6197411003236245,
+          "display": "0.620",
+          "numer": 63.83333333333333,
+          "denom": 103
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.8378378378378378,
+            "display": "83.8%",
+            "numer": 31,
+            "denom": 37
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.6699029126213593,
+            "display": "67.0%",
+            "numer": 69,
+            "denom": 103
+          },
+          "overall": {
+            "value": 0.7142857142857143,
+            "display": "71.4%",
+            "numer": 100,
+            "denom": 140
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.10526315789473684,
+          "display": "10.5%",
+          "numer": 4,
+          "denom": 38
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 112,
+          "denom": 112
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 75,
+          "denom": 75
+        },
+        "stateAccuracy": {
+          "value": 0.8,
+          "display": "80.0%",
+          "numer": 28,
+          "denom": 35
+        },
+        "errorCounts": {
+          "MISS": 34,
+          "RANKING": 10,
+          "FALSE_POSITIVE": 3,
+          "EMPTY_ERROR": 40,
+          "LIFECYCLE_ERROR": 2,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 7
+        }
+      },
+      "development": {
+        "samples": 96,
+        "failures": 31,
+        "recallAt1": {
+          "value": 0.6056338028169014,
+          "display": "60.6%",
+          "numer": 43,
+          "denom": 71
+        },
+        "recallAt3": {
+          "value": 0.7183098591549296,
+          "display": "71.8%",
+          "numer": 51,
+          "denom": 71
+        },
+        "mrr": {
+          "value": 0.6596244131455399,
+          "display": "0.660",
+          "numer": 46.83333333333333,
+          "denom": 71
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.88,
+            "display": "88.0%",
+            "numer": 22,
+            "denom": 25
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.7183098591549296,
+            "display": "71.8%",
+            "numer": 51,
+            "denom": 71
+          },
+          "overall": {
+            "value": 0.7604166666666666,
+            "display": "76.0%",
+            "numer": 73,
+            "denom": 96
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.043478260869565216,
+          "display": "4.3%",
+          "numer": 1,
+          "denom": 23
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 80,
+          "denom": 80
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 54,
+          "denom": 54
+        },
+        "stateAccuracy": {
+          "value": 0.8,
+          "display": "80.0%",
+          "numer": 20,
+          "denom": 25
+        },
+        "errorCounts": {
+          "MISS": 20,
+          "RANKING": 8,
+          "FALSE_POSITIVE": 2,
+          "EMPTY_ERROR": 23,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 5
+        }
+      },
+      "holdout": {
+        "samples": 44,
+        "failures": 20,
+        "recallAt1": {
+          "value": 0.5,
+          "display": "50.0%",
+          "numer": 16,
+          "denom": 32
+        },
+        "recallAt3": {
+          "value": 0.5625,
+          "display": "56.3%",
+          "numer": 18,
+          "denom": 32
+        },
+        "mrr": {
+          "value": 0.53125,
+          "display": "0.531",
+          "numer": 17,
+          "denom": 32
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.75,
+            "display": "75.0%",
+            "numer": 9,
+            "denom": 12
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.5625,
+            "display": "56.3%",
+            "numer": 18,
+            "denom": 32
+          },
+          "overall": {
+            "value": 0.6136363636363636,
+            "display": "61.4%",
+            "numer": 27,
+            "denom": 44
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.2,
+          "display": "20.0%",
+          "numer": 3,
+          "denom": 15
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 21,
+          "denom": 21
+        },
+        "stateAccuracy": {
+          "value": 0.8,
+          "display": "80.0%",
+          "numer": 8,
+          "denom": 10
+        },
+        "errorCounts": {
+          "MISS": 14,
+          "RANKING": 2,
+          "FALSE_POSITIVE": 1,
+          "EMPTY_ERROR": 17,
+          "LIFECYCLE_ERROR": 2,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 2
+        }
+      },
+      "PROFILE": {
+        "samples": 24,
+        "failures": 14,
+        "recallAt1": {
+          "value": 0.4090909090909091,
+          "display": "40.9%",
+          "numer": 9,
+          "denom": 22
+        },
+        "recallAt3": {
+          "value": 0.4090909090909091,
+          "display": "40.9%",
+          "numer": 9,
+          "denom": 22
+        },
+        "mrr": {
+          "value": 0.4090909090909091,
+          "display": "0.409",
+          "numer": 9,
+          "denom": 22
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.5,
+            "display": "50.0%",
+            "numer": 1,
+            "denom": 2
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.4090909090909091,
+            "display": "40.9%",
+            "numer": 9,
+            "denom": 22
+          },
+          "overall": {
+            "value": 0.4166666666666667,
+            "display": "41.7%",
+            "numer": 10,
+            "denom": 24
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.09090909090909091,
+          "display": "9.1%",
+          "numer": 1,
+          "denom": 11
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 11,
+          "denom": 11
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "errorCounts": {
+          "MISS": 13,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 14,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "TASK": {
+        "samples": 22,
+        "failures": 13,
+        "recallAt1": {
+          "value": 0.3684210526315789,
+          "display": "36.8%",
+          "numer": 7,
+          "denom": 19
+        },
+        "recallAt3": {
+          "value": 0.42105263157894735,
+          "display": "42.1%",
+          "numer": 8,
+          "denom": 19
+        },
+        "mrr": {
+          "value": 0.39473684210526316,
+          "display": "0.395",
+          "numer": 7.5,
+          "denom": 19
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.6666666666666666,
+            "display": "66.7%",
+            "numer": 2,
+            "denom": 3
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.42105263157894735,
+            "display": "42.1%",
+            "numer": 8,
+            "denom": 19
+          },
+          "overall": {
+            "value": 0.45454545454545453,
+            "display": "45.5%",
+            "numer": 10,
+            "denom": 22
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.14285714285714285,
+          "display": "14.3%",
+          "numer": 1,
+          "denom": 7
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 12,
+          "denom": 12
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 9,
+          "denom": 9
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "errorCounts": {
+          "MISS": 11,
+          "RANKING": 1,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 12,
+          "LIFECYCLE_ERROR": 1,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "STATE": {
+        "samples": 24,
+        "failures": 7,
+        "recallAt1": {
+          "value": 0.7083333333333334,
+          "display": "70.8%",
+          "numer": 17,
+          "denom": 24
+        },
+        "recallAt3": {
+          "value": 0.9583333333333334,
+          "display": "95.8%",
+          "numer": 23,
+          "denom": 24
+        },
+        "mrr": {
+          "value": 0.8263888888888888,
+          "display": "0.826",
+          "numer": 19.833333333333332,
+          "denom": 24
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": null,
+            "display": "N/A",
+            "numer": 0,
+            "denom": 0
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.9583333333333334,
+            "display": "95.8%",
+            "numer": 23,
+            "denom": 24
+          },
+          "overall": {
+            "value": 0.9583333333333334,
+            "display": "95.8%",
+            "numer": 23,
+            "denom": 24
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 50,
+          "denom": 50
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 23,
+          "denom": 23
+        },
+        "stateAccuracy": {
+          "value": 0.7391304347826086,
+          "display": "73.9%",
+          "numer": 17,
+          "denom": 23
+        },
+        "errorCounts": {
+          "MISS": 1,
+          "RANKING": 6,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 1,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 6
+        }
+      },
+      "EPISODIC": {
+        "samples": 16,
+        "failures": 10,
+        "recallAt1": {
+          "value": 0.3,
+          "display": "30.0%",
+          "numer": 3,
+          "denom": 10
+        },
+        "recallAt3": {
+          "value": 0.3,
+          "display": "30.0%",
+          "numer": 3,
+          "denom": 10
+        },
+        "mrr": {
+          "value": 0.3,
+          "display": "0.300",
+          "numer": 3,
+          "denom": 10
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.5,
+            "display": "50.0%",
+            "numer": 3,
+            "denom": 6
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.3,
+            "display": "30.0%",
+            "numer": 3,
+            "denom": 10
+          },
+          "overall": {
+            "value": 0.375,
+            "display": "37.5%",
+            "numer": 6,
+            "denom": 16
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 6,
+          "denom": 6
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 6,
+          "denom": 6
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "errorCounts": {
+          "MISS": 7,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 3,
+          "EMPTY_ERROR": 10,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "EMPTY": {
+        "samples": 20,
+        "failures": 0,
+        "recallAt1": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "recallAt3": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "mrr": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 20,
+            "denom": 20
+          },
+          "shouldNotBeEmpty": {
+            "value": null,
+            "display": "N/A",
+            "numer": 0,
+            "denom": 0
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 20,
+            "denom": 20
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 5
+        },
+        "memoryIdConsistency": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "categoryAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "LIFECYCLE": {
+        "samples": 18,
+        "failures": 6,
+        "recallAt1": {
+          "value": 0.6428571428571429,
+          "display": "64.3%",
+          "numer": 9,
+          "denom": 14
+        },
+        "recallAt3": {
+          "value": 0.8571428571428571,
+          "display": "85.7%",
+          "numer": 12,
+          "denom": 14
+        },
+        "mrr": {
+          "value": 0.75,
+          "display": "0.750",
+          "numer": 10.5,
+          "denom": 14
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 4,
+            "denom": 4
+          },
+          "shouldNotBeEmpty": {
+            "value": 0.8571428571428571,
+            "display": "85.7%",
+            "numer": 12,
+            "denom": 14
+          },
+          "overall": {
+            "value": 0.8888888888888888,
+            "display": "88.9%",
+            "numer": 16,
+            "denom": 18
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.07692307692307693,
+          "display": "7.7%",
+          "numer": 1,
+          "denom": 13
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 18,
+          "denom": 18
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 12,
+          "denom": 12
+        },
+        "stateAccuracy": {
+          "value": 0.8,
+          "display": "80.0%",
+          "numer": 4,
+          "denom": 5
+        },
+        "errorCounts": {
+          "MISS": 2,
+          "RANKING": 3,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 2,
+          "LIFECYCLE_ERROR": 1,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 1
+        }
+      },
+      "LEGACY": {
+        "samples": 16,
+        "failures": 1,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 14,
+          "denom": 14
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 0.5,
+            "display": "50.0%",
+            "numer": 1,
+            "denom": 2
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 14,
+            "denom": 14
+          },
+          "overall": {
+            "value": 0.9375,
+            "display": "93.8%",
+            "numer": 15,
+            "denom": 16
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0.5,
+          "display": "50.0%",
+          "numer": 1,
+          "denom": 2
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 15,
+          "denom": 15
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 15,
+          "denom": 15
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 7,
+          "denom": 7
+        },
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 1,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      }
+    },
+    "failures": [
+      {
+        "id": "dev-PROFILE-04",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "默认给我来一杯什么？",
+        "expectedMemoryIds": [
+          "p_americano"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-05",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "开会时我倾向哪种表达？",
+        "expectedMemoryIds": [
+          "p_meeting_brief"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-08",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "这个项目叫什么？",
+        "expectedMemoryIds": [
+          "p_named_hook"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-09",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "我平时喜欢吃什么？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "p_americano"
+        ],
+        "errorTypes": [
+          "EMPTY_ERROR"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应为空却返回了结果"
+      },
+      {
+        "id": "dev-PROFILE-12",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "早餐饮料我一般选什么？",
+        "expectedMemoryIds": [
+          "p_americano"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-13",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "我给自己定过什么口味吗？",
+        "expectedMemoryIds": [
+          "p_americano"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-14",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "会议纪要要写短一点还是长一点？",
+        "expectedMemoryIds": [
+          "p_meeting_brief"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-15",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "周报是写细还是写粗？",
+        "expectedMemoryIds": [
+          "p_report_detail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-PROFILE-16",
+        "split": "development",
+        "category": "PROFILE",
+        "query": "仓库里那个项目名称是？",
+        "expectedMemoryIds": [
+          "p_named_hook"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-PROFILE-02",
+        "split": "holdout",
+        "category": "PROFILE",
+        "query": "提神的时候我点哪一种？",
+        "expectedMemoryIds": [
+          "p_americano"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-PROFILE-03",
+        "split": "holdout",
+        "category": "PROFILE",
+        "query": "例会发言要收着点还是展开说？",
+        "expectedMemoryIds": [
+          "p_meeting_brief"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-PROFILE-04",
+        "split": "holdout",
+        "category": "PROFILE",
+        "query": "同步周进展时写得密一点还是疏一点？",
+        "expectedMemoryIds": [
+          "p_report_detail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-PROFILE-05",
+        "split": "holdout",
+        "category": "PROFILE",
+        "query": "那个新工具项目取过什么名字？",
+        "expectedMemoryIds": [
+          "p_named_hook"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-PROFILE-08",
+        "split": "holdout",
+        "category": "PROFILE",
+        "query": "我给茶类定过默认选择吗？",
+        "expectedMemoryIds": [
+          "p_green_tea"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-02",
+        "split": "development",
+        "category": "TASK",
+        "query": "周会排在哪天？",
+        "expectedMemoryIds": [
+          "t_standup"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-05",
+        "split": "development",
+        "category": "TASK",
+        "query": "这周要开的会是哪场？",
+        "expectedMemoryIds": [
+          "t_standup_v2"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-08",
+        "split": "development",
+        "category": "TASK",
+        "query": "过期任务有哪些？",
+        "expectedMemoryIds": [
+          "t_expired"
+        ],
+        "actualMemoryIds": [
+          "t_active_mail",
+          "t_expired"
+        ],
+        "errorTypes": [
+          "RANKING"
+        ],
+        "primaryError": "RANKING",
+        "reason": "召回正确记忆但 Top1 不是 t_expired"
+      },
+      {
+        "id": "dev-TASK-09",
+        "split": "development",
+        "category": "TASK",
+        "query": "寄快递安排在哪天？",
+        "expectedMemoryIds": [
+          "t_active_mail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-11",
+        "split": "development",
+        "category": "TASK",
+        "query": "日程上还有什么要处理？",
+        "expectedMemoryIds": [
+          "t_call",
+          "t_standup"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-12",
+        "split": "development",
+        "category": "TASK",
+        "query": "给客户打电话改过日期吗，现在是哪天？",
+        "expectedMemoryIds": [
+          "t_call"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-TASK-15",
+        "split": "development",
+        "category": "TASK",
+        "query": "提醒过我什么会？",
+        "expectedMemoryIds": [
+          "t_standup_v2"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-TASK-01",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "手头还压着哪些未完成的事？",
+        "expectedMemoryIds": [
+          "t_call",
+          "t_standup"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-TASK-02",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "例会挪到后面之后是星期几？",
+        "expectedMemoryIds": [
+          "t_standup_v2"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-TASK-03",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "过了截止日期的事还要不要列在清单上？",
+        "expectedMemoryIds": [
+          "t_active_mail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-TASK-04",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "要给客户去电是哪天来着？",
+        "expectedMemoryIds": [
+          "t_call"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-TASK-05",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "已经错过的交税提醒现在还算待办吗？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "t_expired"
+        ],
+        "errorTypes": [
+          "LIFECYCLE_ERROR",
+          "EMPTY_ERROR"
+        ],
+        "primaryError": "LIFECYCLE_ERROR",
+        "reason": "禁止的 DELETED/SUPERSEDED/EXPIRED 记忆被召回: t_expired"
+      },
+      {
+        "id": "hold-TASK-06",
+        "split": "holdout",
+        "category": "TASK",
+        "query": "这周邮包相关的安排是？",
+        "expectedMemoryIds": [
+          "t_active_mail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-STATE-03",
+        "split": "development",
+        "category": "STATE",
+        "query": "钥匙以前放哪？",
+        "expectedMemoryIds": [
+          "s_key_table"
+        ],
+        "actualMemoryIds": [
+          "s_key_cabinet",
+          "s_key_table"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "dev-STATE-04",
+        "split": "development",
+        "category": "STATE",
+        "query": "钥匙原来在什么地方？",
+        "expectedMemoryIds": [
+          "s_key_table"
+        ],
+        "actualMemoryIds": [
+          "s_key_cabinet",
+          "s_key_table"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "dev-STATE-06",
+        "split": "development",
+        "category": "STATE",
+        "query": "钥匙之前在沙发上吗，更早的位置是？",
+        "expectedMemoryIds": [
+          "s_key_sofa"
+        ],
+        "actualMemoryIds": [
+          "s_key_desk",
+          "s_key_table2",
+          "s_key_sofa"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "dev-STATE-13",
+        "split": "development",
+        "category": "STATE",
+        "query": "钥匙之前放茶几的记录还在吗？",
+        "expectedMemoryIds": [
+          "s_key_table"
+        ],
+        "actualMemoryIds": [
+          "s_key_cabinet",
+          "s_key_table"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "hold-STATE-02",
+        "split": "holdout",
+        "category": "STATE",
+        "query": "钥匙最开始被记下的位置是？",
+        "expectedMemoryIds": [
+          "s_key_table"
+        ],
+        "actualMemoryIds": [
+          "s_key_cabinet",
+          "s_key_table"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "hold-STATE-03",
+        "split": "holdout",
+        "category": "STATE",
+        "query": "同一时刻写了两次，哪次算当前？",
+        "expectedMemoryIds": [
+          "s_key_new_same"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-STATE-08",
+        "split": "holdout",
+        "category": "STATE",
+        "query": "钥匙在变成书桌之前的上一站是？",
+        "expectedMemoryIds": [
+          "s_key_table2"
+        ],
+        "actualMemoryIds": [
+          "s_key_desk",
+          "s_key_table2",
+          "s_key_sofa"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "dev-EPISODIC-02",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "例会上拍板的是哪件事？",
+        "expectedMemoryIds": [
+          "e_budget"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-EPISODIC-05",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "周四吃饭是和谁？",
+        "expectedMemoryIds": [
+          "e_dinner"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-EPISODIC-06",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "火锅那顿记过吗？",
+        "expectedMemoryIds": [
+          "e_dinner"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-EPISODIC-07",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "预算案是在哪次会上说的？",
+        "expectedMemoryIds": [
+          "e_budget"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-EPISODIC-08",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "上周聚餐的餐厅地址是？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "e_dinner"
+        ],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "FALSE_POSITIVE"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应为空却返回了结果"
+      },
+      {
+        "id": "dev-EPISODIC-09",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "同事那顿饭吃的什么？",
+        "expectedMemoryIds": [
+          "e_dinner"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-EPISODIC-10",
+        "split": "development",
+        "category": "EPISODIC",
+        "query": "上次开会有没有提到招聘？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "e_budget"
+        ],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "FALSE_POSITIVE"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应为空却返回了结果"
+      },
+      {
+        "id": "hold-EPISODIC-01",
+        "split": "holdout",
+        "category": "EPISODIC",
+        "query": "那次例会到底敲定了什么议题？",
+        "expectedMemoryIds": [
+          "e_budget"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-EPISODIC-02",
+        "split": "holdout",
+        "category": "EPISODIC",
+        "query": "和谁吃的火锅？",
+        "expectedMemoryIds": [
+          "e_dinner"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-EPISODIC-04",
+        "split": "holdout",
+        "category": "EPISODIC",
+        "query": "聚餐花了多少钱？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "e_dinner"
+        ],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "FALSE_POSITIVE"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应为空却返回了结果"
+      },
+      {
+        "id": "dev-LIFECYCLE-02",
+        "split": "development",
+        "category": "LIFECYCLE",
+        "query": "我平时喝什么？",
+        "expectedMemoryIds": [
+          "p_keep_tea"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "dev-LIFECYCLE-04",
+        "split": "development",
+        "category": "LIFECYCLE",
+        "query": "我以前喜欢喝什么咖啡？",
+        "expectedMemoryIds": [
+          "p_old_coffee"
+        ],
+        "actualMemoryIds": [
+          "p_new_coffee",
+          "p_old_coffee"
+        ],
+        "errorTypes": [
+          "RANKING"
+        ],
+        "primaryError": "RANKING",
+        "reason": "召回正确记忆但 Top1 不是 p_old_coffee"
+      },
+      {
+        "id": "dev-LIFECYCLE-06",
+        "split": "development",
+        "category": "LIFECYCLE",
+        "query": "钥匙以前放哪？",
+        "expectedMemoryIds": [
+          "s_key_table"
+        ],
+        "actualMemoryIds": [
+          "s_key_cabinet",
+          "s_key_table"
+        ],
+        "errorTypes": [
+          "STATE_ERROR",
+          "RANKING"
+        ],
+        "primaryError": "STATE_ERROR",
+        "reason": "期望 history，Top1 isCurrent=true"
+      },
+      {
+        "id": "dev-LIFECYCLE-08",
+        "split": "development",
+        "category": "LIFECYCLE",
+        "query": "过期任务有哪些？",
+        "expectedMemoryIds": [
+          "t_expired"
+        ],
+        "actualMemoryIds": [
+          "t_active_mail",
+          "t_expired"
+        ],
+        "errorTypes": [
+          "RANKING"
+        ],
+        "primaryError": "RANKING",
+        "reason": "召回正确记忆但 Top1 不是 t_expired"
+      },
+      {
+        "id": "hold-LIFECYCLE-03",
+        "split": "holdout",
+        "category": "LIFECYCLE",
+        "query": "过期的交税是不是还挂在待办？",
+        "expectedMemoryIds": [
+          "t_active_mail"
+        ],
+        "actualMemoryIds": [
+          "t_active_mail",
+          "t_expired"
+        ],
+        "errorTypes": [
+          "LIFECYCLE_ERROR"
+        ],
+        "primaryError": "LIFECYCLE_ERROR",
+        "reason": "禁止的 DELETED/SUPERSEDED/EXPIRED 记忆被召回: t_expired"
+      },
+      {
+        "id": "hold-LIFECYCLE-04",
+        "split": "holdout",
+        "category": "LIFECYCLE",
+        "query": "被删掉的周会还在清单里吗？",
+        "expectedMemoryIds": [
+          "t_keep_mail"
+        ],
+        "actualMemoryIds": [],
+        "errorTypes": [
+          "EMPTY_ERROR",
+          "MISS"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应有结果却返回空"
+      },
+      {
+        "id": "hold-LEGACY-05",
+        "split": "holdout",
+        "category": "LEGACY",
+        "query": "旧钥匙记录能回答耳机在哪吗？",
+        "expectedMemoryIds": [],
+        "actualMemoryIds": [
+          "legacy_key_1"
+        ],
+        "errorTypes": [
+          "EMPTY_ERROR"
+        ],
+        "primaryError": "EMPTY_ERROR",
+        "reason": "应为空却返回了结果"
+      }
+    ],
+    "lifecycle": {
+      "deletedLeaks": 0,
+      "supersededLeaks": 0,
+      "expiredLeaks": 2,
+      "deletedSamples": 8,
+      "supersededSamples": 42,
+      "expiredSamples": 11
+    },
+    "mutatedSamples": []
+  },
+  "evalVersion": "2.3.0",
+  "datasetVersion": "2.3.0",
+  "datasetId": "memory-eval-v1",
+  "retrievalVersion": "2.2.0",
+  "counts": {
+    "total": 140,
+    "development": 96,
+    "holdout": 44,
+    "byCategory": {
+      "PROFILE": 24,
+      "TASK": 22,
+      "STATE": 24,
+      "EPISODIC": 16,
+      "EMPTY": 20,
+      "LIFECYCLE": 18,
+      "LEGACY": 16
+    }
+  },
+  "metrics": {
+    "all": {
+      "samples": 140,
+      "failures": 51,
+      "recallAt1": {
+        "value": 0.5728155339805825,
+        "display": "57.3%",
+        "numer": 59,
+        "denom": 103
+      },
+      "recallAt3": {
+        "value": 0.6699029126213593,
+        "display": "67.0%",
+        "numer": 69,
+        "denom": 103
+      },
+      "mrr": {
+        "value": 0.6197411003236245,
+        "display": "0.620",
+        "numer": 63.83333333333333,
+        "denom": 103
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.8378378378378378,
+          "display": "83.8%",
+          "numer": 31,
+          "denom": 37
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.6699029126213593,
+          "display": "67.0%",
+          "numer": 69,
+          "denom": 103
+        },
+        "overall": {
+          "value": 0.7142857142857143,
+          "display": "71.4%",
+          "numer": 100,
+          "denom": 140
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.10526315789473684,
+        "display": "10.5%",
+        "numer": 4,
+        "denom": 38
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 112,
+        "denom": 112
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 75,
+        "denom": 75
+      },
+      "stateAccuracy": {
+        "value": 0.8,
+        "display": "80.0%",
+        "numer": 28,
+        "denom": 35
+      },
+      "errorCounts": {
+        "MISS": 34,
+        "RANKING": 10,
+        "FALSE_POSITIVE": 3,
+        "EMPTY_ERROR": 40,
+        "LIFECYCLE_ERROR": 2,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 7
+      }
+    },
+    "development": {
+      "samples": 96,
+      "failures": 31,
+      "recallAt1": {
+        "value": 0.6056338028169014,
+        "display": "60.6%",
+        "numer": 43,
+        "denom": 71
+      },
+      "recallAt3": {
+        "value": 0.7183098591549296,
+        "display": "71.8%",
+        "numer": 51,
+        "denom": 71
+      },
+      "mrr": {
+        "value": 0.6596244131455399,
+        "display": "0.660",
+        "numer": 46.83333333333333,
+        "denom": 71
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.88,
+          "display": "88.0%",
+          "numer": 22,
+          "denom": 25
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.7183098591549296,
+          "display": "71.8%",
+          "numer": 51,
+          "denom": 71
+        },
+        "overall": {
+          "value": 0.7604166666666666,
+          "display": "76.0%",
+          "numer": 73,
+          "denom": 96
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.043478260869565216,
+        "display": "4.3%",
+        "numer": 1,
+        "denom": 23
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 80,
+        "denom": 80
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 54,
+        "denom": 54
+      },
+      "stateAccuracy": {
+        "value": 0.8,
+        "display": "80.0%",
+        "numer": 20,
+        "denom": 25
+      },
+      "errorCounts": {
+        "MISS": 20,
+        "RANKING": 8,
+        "FALSE_POSITIVE": 2,
+        "EMPTY_ERROR": 23,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 5
+      }
+    },
+    "holdout": {
+      "samples": 44,
+      "failures": 20,
+      "recallAt1": {
+        "value": 0.5,
+        "display": "50.0%",
+        "numer": 16,
+        "denom": 32
+      },
+      "recallAt3": {
+        "value": 0.5625,
+        "display": "56.3%",
+        "numer": 18,
+        "denom": 32
+      },
+      "mrr": {
+        "value": 0.53125,
+        "display": "0.531",
+        "numer": 17,
+        "denom": 32
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.75,
+          "display": "75.0%",
+          "numer": 9,
+          "denom": 12
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.5625,
+          "display": "56.3%",
+          "numer": 18,
+          "denom": 32
+        },
+        "overall": {
+          "value": 0.6136363636363636,
+          "display": "61.4%",
+          "numer": 27,
+          "denom": 44
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.2,
+        "display": "20.0%",
+        "numer": 3,
+        "denom": 15
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 32,
+        "denom": 32
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 21,
+        "denom": 21
+      },
+      "stateAccuracy": {
+        "value": 0.8,
+        "display": "80.0%",
+        "numer": 8,
+        "denom": 10
+      },
+      "errorCounts": {
+        "MISS": 14,
+        "RANKING": 2,
+        "FALSE_POSITIVE": 1,
+        "EMPTY_ERROR": 17,
+        "LIFECYCLE_ERROR": 2,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 2
+      }
+    },
+    "PROFILE": {
+      "samples": 24,
+      "failures": 14,
+      "recallAt1": {
+        "value": 0.4090909090909091,
+        "display": "40.9%",
+        "numer": 9,
+        "denom": 22
+      },
+      "recallAt3": {
+        "value": 0.4090909090909091,
+        "display": "40.9%",
+        "numer": 9,
+        "denom": 22
+      },
+      "mrr": {
+        "value": 0.4090909090909091,
+        "display": "0.409",
+        "numer": 9,
+        "denom": 22
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.5,
+          "display": "50.0%",
+          "numer": 1,
+          "denom": 2
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.4090909090909091,
+          "display": "40.9%",
+          "numer": 9,
+          "denom": 22
+        },
+        "overall": {
+          "value": 0.4166666666666667,
+          "display": "41.7%",
+          "numer": 10,
+          "denom": 24
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.09090909090909091,
+        "display": "9.1%",
+        "numer": 1,
+        "denom": 11
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 11,
+        "denom": 11
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 10,
+        "denom": 10
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "errorCounts": {
+        "MISS": 13,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 14,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "TASK": {
+      "samples": 22,
+      "failures": 13,
+      "recallAt1": {
+        "value": 0.3684210526315789,
+        "display": "36.8%",
+        "numer": 7,
+        "denom": 19
+      },
+      "recallAt3": {
+        "value": 0.42105263157894735,
+        "display": "42.1%",
+        "numer": 8,
+        "denom": 19
+      },
+      "mrr": {
+        "value": 0.39473684210526316,
+        "display": "0.395",
+        "numer": 7.5,
+        "denom": 19
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.6666666666666666,
+          "display": "66.7%",
+          "numer": 2,
+          "denom": 3
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.42105263157894735,
+          "display": "42.1%",
+          "numer": 8,
+          "denom": 19
+        },
+        "overall": {
+          "value": 0.45454545454545453,
+          "display": "45.5%",
+          "numer": 10,
+          "denom": 22
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.14285714285714285,
+        "display": "14.3%",
+        "numer": 1,
+        "denom": 7
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 12,
+        "denom": 12
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 9,
+        "denom": 9
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "errorCounts": {
+        "MISS": 11,
+        "RANKING": 1,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 12,
+        "LIFECYCLE_ERROR": 1,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "STATE": {
+      "samples": 24,
+      "failures": 7,
+      "recallAt1": {
+        "value": 0.7083333333333334,
+        "display": "70.8%",
+        "numer": 17,
+        "denom": 24
+      },
+      "recallAt3": {
+        "value": 0.9583333333333334,
+        "display": "95.8%",
+        "numer": 23,
+        "denom": 24
+      },
+      "mrr": {
+        "value": 0.8263888888888888,
+        "display": "0.826",
+        "numer": 19.833333333333332,
+        "denom": 24
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.9583333333333334,
+          "display": "95.8%",
+          "numer": 23,
+          "denom": 24
+        },
+        "overall": {
+          "value": 0.9583333333333334,
+          "display": "95.8%",
+          "numer": 23,
+          "denom": 24
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 50,
+        "denom": 50
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 23,
+        "denom": 23
+      },
+      "stateAccuracy": {
+        "value": 0.7391304347826086,
+        "display": "73.9%",
+        "numer": 17,
+        "denom": 23
+      },
+      "errorCounts": {
+        "MISS": 1,
+        "RANKING": 6,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 1,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 6
+      }
+    },
+    "EPISODIC": {
+      "samples": 16,
+      "failures": 10,
+      "recallAt1": {
+        "value": 0.3,
+        "display": "30.0%",
+        "numer": 3,
+        "denom": 10
+      },
+      "recallAt3": {
+        "value": 0.3,
+        "display": "30.0%",
+        "numer": 3,
+        "denom": 10
+      },
+      "mrr": {
+        "value": 0.3,
+        "display": "0.300",
+        "numer": 3,
+        "denom": 10
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.5,
+          "display": "50.0%",
+          "numer": 3,
+          "denom": 6
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.3,
+          "display": "30.0%",
+          "numer": 3,
+          "denom": 10
+        },
+        "overall": {
+          "value": 0.375,
+          "display": "37.5%",
+          "numer": 6,
+          "denom": 16
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 6,
+        "denom": 6
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 6,
+        "denom": 6
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "errorCounts": {
+        "MISS": 7,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 3,
+        "EMPTY_ERROR": 10,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "EMPTY": {
+      "samples": 20,
+      "failures": 0,
+      "recallAt1": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "recallAt3": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "mrr": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 20,
+          "denom": 20
+        },
+        "shouldNotBeEmpty": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 20,
+          "denom": 20
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 5
+      },
+      "memoryIdConsistency": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "categoryAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "LIFECYCLE": {
+      "samples": 18,
+      "failures": 6,
+      "recallAt1": {
+        "value": 0.6428571428571429,
+        "display": "64.3%",
+        "numer": 9,
+        "denom": 14
+      },
+      "recallAt3": {
+        "value": 0.8571428571428571,
+        "display": "85.7%",
+        "numer": 12,
+        "denom": 14
+      },
+      "mrr": {
+        "value": 0.75,
+        "display": "0.750",
+        "numer": 10.5,
+        "denom": 14
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 4,
+          "denom": 4
+        },
+        "shouldNotBeEmpty": {
+          "value": 0.8571428571428571,
+          "display": "85.7%",
+          "numer": 12,
+          "denom": 14
+        },
+        "overall": {
+          "value": 0.8888888888888888,
+          "display": "88.9%",
+          "numer": 16,
+          "denom": 18
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.07692307692307693,
+        "display": "7.7%",
+        "numer": 1,
+        "denom": 13
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 18,
+        "denom": 18
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 12,
+        "denom": 12
+      },
+      "stateAccuracy": {
+        "value": 0.8,
+        "display": "80.0%",
+        "numer": 4,
+        "denom": 5
+      },
+      "errorCounts": {
+        "MISS": 2,
+        "RANKING": 3,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 2,
+        "LIFECYCLE_ERROR": 1,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 1
+      }
+    },
+    "LEGACY": {
+      "samples": 16,
+      "failures": 1,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 14,
+        "denom": 14
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 0.5,
+          "display": "50.0%",
+          "numer": 1,
+          "denom": 2
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "overall": {
+          "value": 0.9375,
+          "display": "93.8%",
+          "numer": 15,
+          "denom": 16
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0.5,
+        "display": "50.0%",
+        "numer": 1,
+        "denom": 2
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 15,
+        "denom": 15
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 15,
+        "denom": 15
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 7,
+        "denom": 7
+      },
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 1,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "dev-PROFILE-04",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "默认给我来一杯什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-05",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "开会时我倾向哪种表达？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-08",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "这个项目叫什么？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-09",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我平时喜欢吃什么？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "errorTypes": [
+        "EMPTY_ERROR"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应为空却返回了结果"
+    },
+    {
+      "id": "dev-PROFILE-12",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "早餐饮料我一般选什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-13",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我给自己定过什么口味吗？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-14",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "会议纪要要写短一点还是长一点？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-15",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "周报是写细还是写粗？",
+      "expectedMemoryIds": [
+        "p_report_detail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-PROFILE-16",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "仓库里那个项目名称是？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-PROFILE-02",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "提神的时候我点哪一种？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-PROFILE-03",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "例会发言要收着点还是展开说？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-PROFILE-04",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "同步周进展时写得密一点还是疏一点？",
+      "expectedMemoryIds": [
+        "p_report_detail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-PROFILE-05",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "那个新工具项目取过什么名字？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-PROFILE-08",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "我给茶类定过默认选择吗？",
+      "expectedMemoryIds": [
+        "p_green_tea"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-02",
+      "split": "development",
+      "category": "TASK",
+      "query": "周会排在哪天？",
+      "expectedMemoryIds": [
+        "t_standup"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-05",
+      "split": "development",
+      "category": "TASK",
+      "query": "这周要开的会是哪场？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-08",
+      "split": "development",
+      "category": "TASK",
+      "query": "过期任务有哪些？",
+      "expectedMemoryIds": [
+        "t_expired"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail",
+        "t_expired"
+      ],
+      "errorTypes": [
+        "RANKING"
+      ],
+      "primaryError": "RANKING",
+      "reason": "召回正确记忆但 Top1 不是 t_expired"
+    },
+    {
+      "id": "dev-TASK-09",
+      "split": "development",
+      "category": "TASK",
+      "query": "寄快递安排在哪天？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-11",
+      "split": "development",
+      "category": "TASK",
+      "query": "日程上还有什么要处理？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-12",
+      "split": "development",
+      "category": "TASK",
+      "query": "给客户打电话改过日期吗，现在是哪天？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-TASK-15",
+      "split": "development",
+      "category": "TASK",
+      "query": "提醒过我什么会？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-TASK-01",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "手头还压着哪些未完成的事？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-TASK-02",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "例会挪到后面之后是星期几？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-TASK-03",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "过了截止日期的事还要不要列在清单上？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-TASK-04",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "要给客户去电是哪天来着？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-TASK-05",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "已经错过的交税提醒现在还算待办吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "t_expired"
+      ],
+      "errorTypes": [
+        "LIFECYCLE_ERROR",
+        "EMPTY_ERROR"
+      ],
+      "primaryError": "LIFECYCLE_ERROR",
+      "reason": "禁止的 DELETED/SUPERSEDED/EXPIRED 记忆被召回: t_expired"
+    },
+    {
+      "id": "hold-TASK-06",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "这周邮包相关的安排是？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-STATE-03",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙以前放哪？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "dev-STATE-04",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙原来在什么地方？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "dev-STATE-06",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙之前在沙发上吗，更早的位置是？",
+      "expectedMemoryIds": [
+        "s_key_sofa"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk",
+        "s_key_table2",
+        "s_key_sofa"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "dev-STATE-13",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙之前放茶几的记录还在吗？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "hold-STATE-02",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "钥匙最开始被记下的位置是？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "hold-STATE-03",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "同一时刻写了两次，哪次算当前？",
+      "expectedMemoryIds": [
+        "s_key_new_same"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-STATE-08",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "钥匙在变成书桌之前的上一站是？",
+      "expectedMemoryIds": [
+        "s_key_table2"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk",
+        "s_key_table2",
+        "s_key_sofa"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "dev-EPISODIC-02",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "例会上拍板的是哪件事？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-EPISODIC-05",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "周四吃饭是和谁？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-EPISODIC-06",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "火锅那顿记过吗？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-EPISODIC-07",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "预算案是在哪次会上说的？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-EPISODIC-08",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上周聚餐的餐厅地址是？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "FALSE_POSITIVE"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应为空却返回了结果"
+    },
+    {
+      "id": "dev-EPISODIC-09",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "同事那顿饭吃的什么？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-EPISODIC-10",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上次开会有没有提到招聘？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "FALSE_POSITIVE"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应为空却返回了结果"
+    },
+    {
+      "id": "hold-EPISODIC-01",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "那次例会到底敲定了什么议题？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-EPISODIC-02",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "和谁吃的火锅？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-EPISODIC-04",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "聚餐花了多少钱？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "FALSE_POSITIVE"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应为空却返回了结果"
+    },
+    {
+      "id": "dev-LIFECYCLE-02",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我平时喝什么？",
+      "expectedMemoryIds": [
+        "p_keep_tea"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "dev-LIFECYCLE-04",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我以前喜欢喝什么咖啡？",
+      "expectedMemoryIds": [
+        "p_old_coffee"
+      ],
+      "actualMemoryIds": [
+        "p_new_coffee",
+        "p_old_coffee"
+      ],
+      "errorTypes": [
+        "RANKING"
+      ],
+      "primaryError": "RANKING",
+      "reason": "召回正确记忆但 Top1 不是 p_old_coffee"
+    },
+    {
+      "id": "dev-LIFECYCLE-06",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "钥匙以前放哪？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "errorTypes": [
+        "STATE_ERROR",
+        "RANKING"
+      ],
+      "primaryError": "STATE_ERROR",
+      "reason": "期望 history，Top1 isCurrent=true"
+    },
+    {
+      "id": "dev-LIFECYCLE-08",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "过期任务有哪些？",
+      "expectedMemoryIds": [
+        "t_expired"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail",
+        "t_expired"
+      ],
+      "errorTypes": [
+        "RANKING"
+      ],
+      "primaryError": "RANKING",
+      "reason": "召回正确记忆但 Top1 不是 t_expired"
+    },
+    {
+      "id": "hold-LIFECYCLE-03",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "过期的交税是不是还挂在待办？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail",
+        "t_expired"
+      ],
+      "errorTypes": [
+        "LIFECYCLE_ERROR"
+      ],
+      "primaryError": "LIFECYCLE_ERROR",
+      "reason": "禁止的 DELETED/SUPERSEDED/EXPIRED 记忆被召回: t_expired"
+    },
+    {
+      "id": "hold-LIFECYCLE-04",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "被删掉的周会还在清单里吗？",
+      "expectedMemoryIds": [
+        "t_keep_mail"
+      ],
+      "actualMemoryIds": [],
+      "errorTypes": [
+        "EMPTY_ERROR",
+        "MISS"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应有结果却返回空"
+    },
+    {
+      "id": "hold-LEGACY-05",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "旧钥匙记录能回答耳机在哪吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [
+        "legacy_key_1"
+      ],
+      "errorTypes": [
+        "EMPTY_ERROR"
+      ],
+      "primaryError": "EMPTY_ERROR",
+      "reason": "应为空却返回了结果"
+    }
+  ],
+  "lifecycle": {
+    "deletedLeaks": 0,
+    "supersededLeaks": 0,
+    "expiredLeaks": 2,
+    "deletedSamples": 8,
+    "supersededSamples": 42,
+    "expiredSamples": 11
+  },
+  "baseline": {
+    "hasBaseline": false,
+    "note": "无基线",
+    "changes": []
+  },
+  "mutatedSamples": [],
+  "metricDefinitions": {
+    "recallAt1": {
+      "name": "Recall@1",
+      "denominator": "shouldReturnEmpty=false 且 expectedMemoryIds 非空的样本",
+      "definition": "Top1 memoryId 落在 expectedMemoryIds 中的比例。"
+    },
+    "recallAt3": {
+      "name": "Recall@3",
+      "denominator": "shouldReturnEmpty=false 且 expectedMemoryIds 非空的样本",
+      "definition": "expectedMemoryIds 全部出现在 Top3 中的比例。"
+    },
+    "mrr": {
+      "name": "MRR",
+      "denominator": "shouldReturnEmpty=false 且 expectedMemoryIds 非空的样本",
+      "definition": "第一条相关记忆排名的倒数均值；未召回记 0。不是校准概率。"
+    },
+    "emptyResultAccuracy": {
+      "name": "Empty-result Accuracy",
+      "denominator": "shouldBeEmpty：shouldReturnEmpty=true；shouldNotBeEmpty：false；overall：全部样本",
+      "definition": "空/非空判断是否与标注一致。"
+    },
+    "forbiddenRecallRate": {
+      "name": "Forbidden Recall Rate",
+      "denominator": "forbiddenMemoryIds 非空的样本",
+      "definition": "至少召回一条禁止记忆的样本比例。越低越好。"
+    },
+    "memoryIdConsistency": {
+      "name": "Memory ID Consistency",
+      "denominator": "所有返回结果条数",
+      "definition": "返回 memoryId 能在该样本 memories 中找到的比例。"
+    },
+    "categoryAccuracy": {
+      "name": "Category Accuracy",
+      "denominator": "有返回结果且 expectedTypes 非空的样本",
+      "definition": "Top1 memoryType 落在 expectedTypes 中的比例。"
+    },
+    "stateAccuracy": {
+      "name": "State Accuracy",
+      "denominator": "有返回结果且 expectedCurrentState 为 current 或 history 的样本",
+      "definition": "Top1 isCurrent 与标注 current/history 一致的比例。"
+    }
+  },
+  "knownLimitations": [
+    "当前检索是规则+词典，开放域转述（饮料/提神/黑咖啡）可能漏召回。",
+    "TASK 过期依赖 memoryStatus/validUntil，不会从「周三」自动推算过期。",
+    "EPISODIC 没有的人物/时间/地点不得编造。",
+    "规则 score 只用于排序，不是校准概率。"
+  ],
+  "uncovered": [
+    "多轮对话指代（「它呢」）",
+    "语音噪声与 ASR 错词",
+    "跨用户记忆隔离",
+    "提醒触发与日历写入"
+  ]
+}

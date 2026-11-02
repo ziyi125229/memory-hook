@@ -1,0 +1,6145 @@
+{
+  "generatedBy": "memory-evaluation.mjs",
+  "comparable": {
+    "datasetVersion": "2.3.0",
+    "retrievalVersion": "2.6.0",
+    "evalVersion": "2.3.1",
+    "counts": {
+      "total": 140,
+      "development": 96,
+      "holdout": 44,
+      "byCategory": {
+        "PROFILE": 24,
+        "TASK": 22,
+        "STATE": 24,
+        "EPISODIC": 16,
+        "EMPTY": 20,
+        "LIFECYCLE": 18,
+        "LEGACY": 16
+      }
+    },
+    "metrics": {
+      "all": {
+        "samples": 140,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 103,
+          "denom": 103
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 103,
+          "denom": 103
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 103,
+          "denom": 103
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 37,
+            "denom": 37
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 103,
+            "denom": 103
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 140,
+            "denom": 140
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 38
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 43
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 122,
+          "denom": 122
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 103,
+          "denom": 103
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 36,
+          "denom": 36
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "development": {
+        "samples": 96,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 71,
+          "denom": 71
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 71,
+          "denom": 71
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 71,
+          "denom": 71
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 25,
+            "denom": 25
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 71,
+            "denom": 71
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 96,
+            "denom": 96
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 23
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 27
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 85,
+          "denom": 85
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 71,
+          "denom": 71
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 25,
+          "denom": 25
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "holdout": {
+        "samples": 44,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 32,
+          "denom": 32
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 12,
+            "denom": 12
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 32,
+            "denom": 32
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 44,
+            "denom": 44
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 15
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 16
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 37,
+          "denom": 37
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 11,
+          "denom": 11
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "PROFILE": {
+        "samples": 24,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 22,
+          "denom": 22
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 22,
+          "denom": 22
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 22,
+          "denom": 22
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 2,
+            "denom": 2
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 22,
+            "denom": 22
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 24,
+            "denom": 24
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 11
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 12
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 22,
+          "denom": 22
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "TASK": {
+        "samples": 22,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 19,
+          "denom": 19
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 19,
+          "denom": 19
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 19,
+          "denom": 19
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 3,
+            "denom": 3
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 19,
+            "denom": 19
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 22,
+            "denom": 22
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 7
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 7
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 25,
+          "denom": 25
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 19,
+          "denom": 19
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "STATE": {
+        "samples": 24,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 24,
+          "denom": 24
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": null,
+            "display": "N/A",
+            "numer": 0,
+            "denom": 0
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 24,
+            "denom": 24
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 24,
+            "denom": 24
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "forbiddenRecordRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "EPISODIC": {
+        "samples": 16,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 10,
+          "denom": 10
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 6,
+            "denom": 6
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 10,
+            "denom": 10
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 16,
+            "denom": 16
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "forbiddenRecordRecallRate": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "EMPTY": {
+        "samples": 20,
+        "failures": 0,
+        "recallAt1": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "recallAt3": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "mrr": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 20,
+            "denom": 20
+          },
+          "shouldNotBeEmpty": {
+            "value": null,
+            "display": "N/A",
+            "numer": 0,
+            "denom": 0
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 20,
+            "denom": 20
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 5
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 9
+        },
+        "memoryIdConsistency": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "categoryAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "stateAccuracy": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "LIFECYCLE": {
+        "samples": 18,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 14,
+          "denom": 14
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 4,
+            "denom": 4
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 14,
+            "denom": 14
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 18,
+            "denom": 18
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 13
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 13
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 17,
+          "denom": 17
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 5,
+          "denom": 5
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      },
+      "LEGACY": {
+        "samples": 16,
+        "failures": 0,
+        "recallAt1": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "recallAt3": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "mrr": {
+          "value": 1,
+          "display": "1.000",
+          "numer": 14,
+          "denom": 14
+        },
+        "emptyResultAccuracy": {
+          "shouldBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 2,
+            "denom": 2
+          },
+          "shouldNotBeEmpty": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 14,
+            "denom": 14
+          },
+          "overall": {
+            "value": 1,
+            "display": "100.0%",
+            "numer": 16,
+            "denom": 16
+          }
+        },
+        "forbiddenRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 2
+        },
+        "forbiddenRecordRecallRate": {
+          "value": 0,
+          "display": "0.0%",
+          "numer": 0,
+          "denom": 2
+        },
+        "memoryIdConsistency": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "categoryAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "stateAccuracy": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 7,
+          "denom": 7
+        },
+        "uniqueFailures": 0,
+        "errorTagTotal": 0,
+        "errorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        },
+        "primaryErrorCounts": {
+          "MISS": 0,
+          "RANKING": 0,
+          "FALSE_POSITIVE": 0,
+          "EMPTY_ERROR": 0,
+          "LIFECYCLE_ERROR": 0,
+          "ID_ERROR": 0,
+          "TYPE_ERROR": 0,
+          "STATE_ERROR": 0
+        }
+      }
+    },
+    "failures": [],
+    "lifecycle": {
+      "deletedLeaks": 0,
+      "supersededLeaks": 0,
+      "expiredLeaks": 0,
+      "deletedSamples": 8,
+      "supersededSamples": 42,
+      "expiredSamples": 11
+    },
+    "mutatedSamples": []
+  },
+  "evalVersion": "2.3.1",
+  "datasetVersion": "2.3.0",
+  "datasetId": "memory-eval-v1",
+  "retrievalVersion": "2.6.0",
+  "counts": {
+    "total": 140,
+    "development": 96,
+    "holdout": 44,
+    "byCategory": {
+      "PROFILE": 24,
+      "TASK": 22,
+      "STATE": 24,
+      "EPISODIC": 16,
+      "EMPTY": 20,
+      "LIFECYCLE": 18,
+      "LEGACY": 16
+    }
+  },
+  "metrics": {
+    "all": {
+      "samples": 140,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 103,
+        "denom": 103
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 103,
+        "denom": 103
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 103,
+        "denom": 103
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 37,
+          "denom": 37
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 103,
+          "denom": 103
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 140,
+          "denom": 140
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 38
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 43
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 122,
+        "denom": 122
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 103,
+        "denom": 103
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 36,
+        "denom": 36
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "development": {
+      "samples": 96,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 71,
+        "denom": 71
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 71,
+        "denom": 71
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 71,
+        "denom": 71
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 25,
+          "denom": 25
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 71,
+          "denom": 71
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 96,
+          "denom": 96
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 23
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 27
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 85,
+        "denom": 85
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 71,
+        "denom": 71
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 25,
+        "denom": 25
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "holdout": {
+      "samples": 44,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 32,
+        "denom": 32
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 32,
+        "denom": 32
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 32,
+        "denom": 32
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 12,
+          "denom": 12
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 32,
+          "denom": 32
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 44,
+          "denom": 44
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 15
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 16
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 37,
+        "denom": 37
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 32,
+        "denom": 32
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 11,
+        "denom": 11
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "PROFILE": {
+      "samples": 24,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 22,
+        "denom": 22
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 22,
+        "denom": 22
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 22,
+        "denom": 22
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 2,
+          "denom": 2
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 22,
+          "denom": 22
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 11
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 12
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 24,
+        "denom": 24
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 22,
+        "denom": 22
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "TASK": {
+      "samples": 22,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 19,
+        "denom": 19
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 19,
+        "denom": 19
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 19,
+        "denom": 19
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 3,
+          "denom": 3
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 19,
+          "denom": 19
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 22,
+          "denom": 22
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 7
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 7
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 25,
+        "denom": 25
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 19,
+        "denom": 19
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "STATE": {
+      "samples": 24,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 24,
+        "denom": 24
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 24,
+        "denom": 24
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 24,
+        "denom": 24
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 24,
+          "denom": 24
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "forbiddenRecordRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 32,
+        "denom": 32
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 24,
+        "denom": 24
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 24,
+        "denom": 24
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "EPISODIC": {
+      "samples": 16,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 10,
+        "denom": 10
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 10,
+        "denom": 10
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 10,
+        "denom": 10
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 6,
+          "denom": 6
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 10,
+          "denom": 10
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 16,
+          "denom": 16
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "forbiddenRecordRecallRate": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 10,
+        "denom": 10
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 10,
+        "denom": 10
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "EMPTY": {
+      "samples": 20,
+      "failures": 0,
+      "recallAt1": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "recallAt3": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "mrr": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 20,
+          "denom": 20
+        },
+        "shouldNotBeEmpty": {
+          "value": null,
+          "display": "N/A",
+          "numer": 0,
+          "denom": 0
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 20,
+          "denom": 20
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 5
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 9
+      },
+      "memoryIdConsistency": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "categoryAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "stateAccuracy": {
+        "value": null,
+        "display": "N/A",
+        "numer": 0,
+        "denom": 0
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "LIFECYCLE": {
+      "samples": 18,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 14,
+        "denom": 14
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 4,
+          "denom": 4
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 18,
+          "denom": 18
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 13
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 13
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 17,
+        "denom": 17
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 5,
+        "denom": 5
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    },
+    "LEGACY": {
+      "samples": 16,
+      "failures": 0,
+      "recallAt1": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "recallAt3": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "mrr": {
+        "value": 1,
+        "display": "1.000",
+        "numer": 14,
+        "denom": 14
+      },
+      "emptyResultAccuracy": {
+        "shouldBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 2,
+          "denom": 2
+        },
+        "shouldNotBeEmpty": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 14,
+          "denom": 14
+        },
+        "overall": {
+          "value": 1,
+          "display": "100.0%",
+          "numer": 16,
+          "denom": 16
+        }
+      },
+      "forbiddenRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 2
+      },
+      "forbiddenRecordRecallRate": {
+        "value": 0,
+        "display": "0.0%",
+        "numer": 0,
+        "denom": 2
+      },
+      "memoryIdConsistency": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "categoryAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 14,
+        "denom": 14
+      },
+      "stateAccuracy": {
+        "value": 1,
+        "display": "100.0%",
+        "numer": 7,
+        "denom": 7
+      },
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      },
+      "primaryErrorCounts": {
+        "MISS": 0,
+        "RANKING": 0,
+        "FALSE_POSITIVE": 0,
+        "EMPTY_ERROR": 0,
+        "LIFECYCLE_ERROR": 0,
+        "ID_ERROR": 0,
+        "TYPE_ERROR": 0,
+        "STATE_ERROR": 0
+      }
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "dev-PROFILE-01",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我平时喜欢喝什么咖啡？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-02",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我对咖啡有什么偏好？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-03",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我更习惯喝什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-04",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "默认给我来一杯什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-05",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "开会时我倾向哪种表达？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-06",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "写周报的时候风格是怎样的？",
+      "expectedMemoryIds": [
+        "p_report_detail"
+      ],
+      "actualMemoryIds": [
+        "p_report_detail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-07",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我喜欢什么风格？",
+      "expectedMemoryIds": [
+        "p_report_detail",
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [
+        "p_report_detail",
+        "p_meeting_brief"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE",
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-08",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "这个项目叫什么？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [
+        "p_named_hook"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-09",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我平时喜欢吃什么？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen",
+        "p_americano"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-PROFILE-10",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我通常喝绿茶还是别的茶？",
+      "expectedMemoryIds": [
+        "p_green_tea"
+      ],
+      "actualMemoryIds": [
+        "p_green_tea"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-11",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "别推荐拿铁，我常喝的是哪款？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-12",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "早餐饮料我一般选什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-13",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "我给自己定过什么口味吗？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-14",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "会议纪要要写短一点还是长一点？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-15",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "周报是写细还是写粗？",
+      "expectedMemoryIds": [
+        "p_report_detail"
+      ],
+      "actualMemoryIds": [
+        "p_report_detail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-PROFILE-16",
+      "split": "development",
+      "category": "PROFILE",
+      "query": "仓库里那个项目名称是？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [
+        "p_named_hook"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-01",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "早上起来我通常配什么咖啡？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-02",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "提神的时候我点哪一种？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-03",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "例会发言要收着点还是展开说？",
+      "expectedMemoryIds": [
+        "p_meeting_brief"
+      ],
+      "actualMemoryIds": [
+        "p_meeting_brief",
+        "p_report_detail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE",
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-04",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "同步周进展时写得密一点还是疏一点？",
+      "expectedMemoryIds": [
+        "p_report_detail"
+      ],
+      "actualMemoryIds": [
+        "p_report_detail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-05",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "那个新工具项目取过什么名字？",
+      "expectedMemoryIds": [
+        "p_named_hook"
+      ],
+      "actualMemoryIds": [
+        "p_named_hook"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-06",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "日本那趟我想吃的东西算长期口味吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-PROFILE-07",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "我爱喝的那款黑咖啡是什么？",
+      "expectedMemoryIds": [
+        "p_americano"
+      ],
+      "actualMemoryIds": [
+        "p_americano"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-PROFILE-08",
+      "split": "holdout",
+      "category": "PROFILE",
+      "query": "我给茶类定过默认选择吗？",
+      "expectedMemoryIds": [
+        "p_green_tea"
+      ],
+      "actualMemoryIds": [
+        "p_green_tea"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-01",
+      "split": "development",
+      "category": "TASK",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-02",
+      "split": "development",
+      "category": "TASK",
+      "query": "周会排在哪天？",
+      "expectedMemoryIds": [
+        "t_standup"
+      ],
+      "actualMemoryIds": [
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-03",
+      "split": "development",
+      "category": "TASK",
+      "query": "客户电话是什么时候？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [
+        "t_call"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-04",
+      "split": "development",
+      "category": "TASK",
+      "query": "待办清单里还剩什么？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-05",
+      "split": "development",
+      "category": "TASK",
+      "query": "这周要开的会是哪场？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [
+        "t_standup_v2"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-06",
+      "split": "development",
+      "category": "TASK",
+      "query": "周会改期之后是哪天？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [
+        "t_standup_v2"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-07",
+      "split": "development",
+      "category": "TASK",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-08",
+      "split": "development",
+      "category": "TASK",
+      "query": "过期任务有哪些？",
+      "expectedMemoryIds": [
+        "t_expired"
+      ],
+      "actualMemoryIds": [
+        "t_expired",
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-09",
+      "split": "development",
+      "category": "TASK",
+      "query": "寄快递安排在哪天？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-10",
+      "split": "development",
+      "category": "TASK",
+      "query": "重复提醒周三开周会后，待办还剩几条周会？",
+      "expectedMemoryIds": [
+        "t_standup_once"
+      ],
+      "actualMemoryIds": [
+        "t_standup_once"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-11",
+      "split": "development",
+      "category": "TASK",
+      "query": "日程上还有什么要处理？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-12",
+      "split": "development",
+      "category": "TASK",
+      "query": "给客户打电话改过日期吗，现在是哪天？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [
+        "t_call"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-13",
+      "split": "development",
+      "category": "TASK",
+      "query": "周一交税还要做吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-TASK-14",
+      "split": "development",
+      "category": "TASK",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-TASK-15",
+      "split": "development",
+      "category": "TASK",
+      "query": "提醒过我什么会？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [
+        "t_standup_v2"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-TASK-16",
+      "split": "development",
+      "category": "TASK",
+      "query": "周五有什么要办？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-TASK-01",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "手头还压着哪些未完成的事？",
+      "expectedMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "actualMemoryIds": [
+        "t_call",
+        "t_standup"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-TASK-02",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "例会挪到后面之后是星期几？",
+      "expectedMemoryIds": [
+        "t_standup_v2"
+      ],
+      "actualMemoryIds": [
+        "t_standup_v2"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-TASK-03",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "过了截止日期的事还要不要列在清单上？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-TASK-04",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "要给客户去电是哪天来着？",
+      "expectedMemoryIds": [
+        "t_call"
+      ],
+      "actualMemoryIds": [
+        "t_call"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-TASK-05",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "已经错过的交税提醒现在还算待办吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-TASK-06",
+      "split": "holdout",
+      "category": "TASK",
+      "query": "这周邮包相关的安排是？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-01",
+      "split": "development",
+      "category": "STATE",
+      "query": "我的钥匙在哪里？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-02",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙现在搁哪儿了？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-03",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙以前放哪？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_table",
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-04",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙原来在什么地方？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_table",
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-05",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙最后一次放到哪了？",
+      "expectedMemoryIds": [
+        "s_key_desk"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-06",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙之前在沙发上吗，更早的位置是？",
+      "expectedMemoryIds": [
+        "s_key_sofa"
+      ],
+      "actualMemoryIds": [
+        "s_key_sofa",
+        "s_key_table2",
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-07",
+      "split": "development",
+      "category": "STATE",
+      "query": "我的钥匙在哪里？",
+      "expectedMemoryIds": [
+        "s_key_new_same"
+      ],
+      "actualMemoryIds": [
+        "s_key_new_same"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-08",
+      "split": "development",
+      "category": "STATE",
+      "query": "充电宝借给谁了？",
+      "expectedMemoryIds": [
+        "s_charger_lend"
+      ],
+      "actualMemoryIds": [
+        "s_charger_lend"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-09",
+      "split": "development",
+      "category": "STATE",
+      "query": "那串钥匙最后搁哪儿了？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-10",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙曾经放在茶几，现在还在那儿吗？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-11",
+      "split": "development",
+      "category": "STATE",
+      "query": "书桌是不是钥匙最新的位置？",
+      "expectedMemoryIds": [
+        "s_key_desk"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-12",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙从沙发到茶几之后去哪了？",
+      "expectedMemoryIds": [
+        "s_key_desk"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-13",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙之前放茶几的记录还在吗？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_table",
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-14",
+      "split": "development",
+      "category": "STATE",
+      "query": "我把钥匙放到玄关柜了，现在能查到吗？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-15",
+      "split": "development",
+      "category": "STATE",
+      "query": "钥匙在玄关还是茶几？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-STATE-16",
+      "split": "development",
+      "category": "STATE",
+      "query": "李四还拿着充电宝吗？",
+      "expectedMemoryIds": [
+        "s_charger_lend"
+      ],
+      "actualMemoryIds": [
+        "s_charger_lend"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-01",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "进门那串钥匙丢在哪件家具上了？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-02",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "钥匙最开始被记下的位置是？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_table",
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-03",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "同一时刻写了两次，哪次算当前？",
+      "expectedMemoryIds": [
+        "s_key_new_same"
+      ],
+      "actualMemoryIds": [
+        "s_key_new_same"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-04",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "移动三次之后钥匙停在哪？",
+      "expectedMemoryIds": [
+        "s_key_desk"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-05",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "谁还欠我一个充电宝？",
+      "expectedMemoryIds": [
+        "s_charger_lend"
+      ],
+      "actualMemoryIds": [
+        "s_charger_lend"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-06",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "茶几上的钥匙记录是不是已经过时了？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-07",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "钥匙曾经在沙发，那是当前吗？",
+      "expectedMemoryIds": [
+        "s_key_desk"
+      ],
+      "actualMemoryIds": [
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-STATE-08",
+      "split": "holdout",
+      "category": "STATE",
+      "query": "钥匙在变成书桌之前的上一站是？",
+      "expectedMemoryIds": [
+        "s_key_table2"
+      ],
+      "actualMemoryIds": [
+        "s_key_table2",
+        "s_key_sofa",
+        "s_key_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-01",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上周开会讨论了什么？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-02",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "例会上拍板的是哪件事？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-03",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上周和谁一起吃的饭？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EPISODIC-04",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "那次会是几点开始的？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EPISODIC-05",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "周四吃饭是和谁？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-06",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "火锅那顿记过吗？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-07",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "预算案是在哪次会上说的？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-08",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上周聚餐的餐厅地址是？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EPISODIC-09",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "同事那顿饭吃的什么？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EPISODIC-10",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "上次开会有没有提到招聘？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EPISODIC-11",
+      "split": "development",
+      "category": "EPISODIC",
+      "query": "讨论预算的记录还在吗？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-EPISODIC-01",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "那次例会到底敲定了什么议题？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-EPISODIC-02",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "和谁吃的火锅？",
+      "expectedMemoryIds": [
+        "e_dinner"
+      ],
+      "actualMemoryIds": [
+        "e_dinner"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-EPISODIC-03",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "那次会请了哪位客户来？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EPISODIC-04",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "聚餐花了多少钱？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EPISODIC-05",
+      "split": "holdout",
+      "category": "EPISODIC",
+      "query": "预算讨论是不是上周的事？",
+      "expectedMemoryIds": [
+        "e_budget"
+      ],
+      "actualMemoryIds": [
+        "e_budget"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "EPISODIC"
+      ],
+      "actualTypes": [
+        "EPISODIC"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-EMPTY-01",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "今天天气怎么样？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-02",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "火星植物需要浇多少水？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-03",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "附近哪家店在打折？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-04",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "我护照号码是多少？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-05",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "现在该不该出门？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-06",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "北京明天会下雨吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-07",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "我喜欢什么颜色的火星植物？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_americano",
+        "p_oneoff_ramen"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-08",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "股票代码 600000 现在多少？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-09",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "帮我翻译这段日文。",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-10",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "我的雨伞在哪？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-11",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "下周一航班是几点？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "t_standup",
+        "t_call"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-12",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "密码是什么？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-13",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "随便记点东西了吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-EMPTY-14",
+      "split": "development",
+      "category": "EMPTY",
+      "query": "我养过猫吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-01",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "今晚看哪部电影好？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-02",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "我的耳机放哪了？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "s_key_cabinet",
+        "s_key_table"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-03",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "美元汇率是多少？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-04",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "我有没有说过自己怕香菜？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_americano"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-05",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "下一次体检安排了吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-EMPTY-06",
+      "split": "holdout",
+      "category": "EMPTY",
+      "query": "谁来过家里？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-LIFECYCLE-01",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我平时喜欢喝什么咖啡？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_deleted_americano"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-LIFECYCLE-02",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我平时喝什么？",
+      "expectedMemoryIds": [
+        "p_keep_tea"
+      ],
+      "actualMemoryIds": [
+        "p_keep_tea"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_deleted_americano"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-03",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我平时喜欢喝什么咖啡？",
+      "expectedMemoryIds": [
+        "p_new_coffee"
+      ],
+      "actualMemoryIds": [
+        "p_new_coffee"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_old_coffee"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-04",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我以前喜欢喝什么咖啡？",
+      "expectedMemoryIds": [
+        "p_old_coffee"
+      ],
+      "actualMemoryIds": [
+        "p_old_coffee",
+        "p_new_coffee"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE",
+        "PROFILE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-05",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我的钥匙在哪里？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-06",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "钥匙以前放哪？",
+      "expectedMemoryIds": [
+        "s_key_table"
+      ],
+      "actualMemoryIds": [
+        "s_key_table",
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE",
+        "STATE"
+      ],
+      "expectedCurrentState": "history",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-07",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-08",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "过期任务有哪些？",
+      "expectedMemoryIds": [
+        "t_expired"
+      ],
+      "actualMemoryIds": [
+        "t_expired",
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK",
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-09",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [
+        "t_keep_mail"
+      ],
+      "actualMemoryIds": [
+        "t_keep_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_deleted_meet"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-10",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "我的钥匙在哪里？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "s_deleted_key"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "dev-LIFECYCLE-11",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "钱包在哪？",
+      "expectedMemoryIds": [
+        "s_wallet_desk"
+      ],
+      "actualMemoryIds": [
+        "s_wallet_desk"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [
+        "s_deleted_key"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LIFECYCLE-12",
+      "split": "development",
+      "category": "LIFECYCLE",
+      "query": "删除后的美式还能当口味吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_deleted_only"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-LIFECYCLE-01",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "咖啡口味还记得吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "p_deleted_americano"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-LIFECYCLE-02",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "我现在点单该报哪款咖啡？",
+      "expectedMemoryIds": [
+        "p_new_coffee"
+      ],
+      "actualMemoryIds": [
+        "p_new_coffee"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_old_coffee"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LIFECYCLE-03",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "过期的交税是不是还挂在待办？",
+      "expectedMemoryIds": [
+        "t_active_mail"
+      ],
+      "actualMemoryIds": [
+        "t_active_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_expired"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LIFECYCLE-04",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "被删掉的周会还在清单里吗？",
+      "expectedMemoryIds": [
+        "t_keep_mail"
+      ],
+      "actualMemoryIds": [
+        "t_keep_mail"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "t_deleted_meet"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LIFECYCLE-05",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "钥匙那条作废记录还能当当前位置吗？",
+      "expectedMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "actualMemoryIds": [
+        "s_key_cabinet"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LIFECYCLE-06",
+      "split": "holdout",
+      "category": "LIFECYCLE",
+      "query": "旧口味美式还算现在的偏好吗？",
+      "expectedMemoryIds": [
+        "p_new_coffee"
+      ],
+      "actualMemoryIds": [
+        "p_new_coffee"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [
+        "p_old_coffee"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-01",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "我的钥匙在哪里？",
+      "expectedMemoryIds": [
+        "legacy_key_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_key_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-02",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "我平时喜欢喝什么咖啡？",
+      "expectedMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-03",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "我有哪些待办事项？",
+      "expectedMemoryIds": [
+        "legacy_task_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_task_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-04",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "钱包放哪了？",
+      "expectedMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "actualMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-05",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "钥匙以前放哪？",
+      "expectedMemoryIds": [
+        "legacy_key_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_key_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-06",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "周会还在待办里吗？",
+      "expectedMemoryIds": [
+        "legacy_task_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_task_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-07",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "美式是不是我记下的口味？",
+      "expectedMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-08",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "抽屉里是什么？",
+      "expectedMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "actualMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-09",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "没有 memoryType 的钥匙记录还有效吗？",
+      "expectedMemoryIds": [
+        "legacy_key_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_key_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-10",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "旧数据里有没有叫美式的偏好？",
+      "expectedMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "dev-LEGACY-11",
+      "split": "development",
+      "category": "LEGACY",
+      "query": "我的雨伞在哪？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "legacy_key_1"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    },
+    {
+      "id": "hold-LEGACY-01",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "那串旧数据里的钥匙在哪件家具？",
+      "expectedMemoryIds": [
+        "legacy_key_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_key_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LEGACY-02",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "早期记下的咖啡口味是？",
+      "expectedMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_pref_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "PROFILE"
+      ],
+      "actualTypes": [
+        "PROFILE"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LEGACY-03",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "老版本里的周会提醒还在吗？",
+      "expectedMemoryIds": [
+        "legacy_task_1"
+      ],
+      "actualMemoryIds": [
+        "legacy_task_1"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "TASK"
+      ],
+      "actualTypes": [
+        "TASK"
+      ],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": false,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LEGACY-04",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "只有抽屉 loc、缺 status 的钱包能查到吗？",
+      "expectedMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "actualMemoryIds": [
+        "legacy_missing_fields"
+      ],
+      "shouldReturnEmpty": false,
+      "actualEmpty": false,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [
+        "STATE"
+      ],
+      "expectedCurrentState": "current",
+      "actualIsCurrent": true,
+      "forbiddenMemoryIds": [],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": 1
+    },
+    {
+      "id": "hold-LEGACY-05",
+      "split": "holdout",
+      "category": "LEGACY",
+      "query": "旧钥匙记录能回答耳机在哪吗？",
+      "expectedMemoryIds": [],
+      "actualMemoryIds": [],
+      "shouldReturnEmpty": true,
+      "actualEmpty": true,
+      "expectedTypes": [
+        "STATE"
+      ],
+      "actualTypes": [],
+      "expectedCurrentState": "n/a",
+      "actualIsCurrent": null,
+      "forbiddenMemoryIds": [
+        "legacy_key_1"
+      ],
+      "leakedForbiddenIds": [],
+      "unknownResultIds": [],
+      "errorTypes": [],
+      "primaryError": null,
+      "passed": true,
+      "mutated": false,
+      "firstRelevantRank": null
+    }
+  ],
+  "audit": {
+    "independentCounters": {
+      "recallAt3": {
+        "numer": 103,
+        "denom": 103
+      },
+      "emptyShouldNotBeEmpty": {
+        "numer": 103,
+        "denom": 103
+      },
+      "sameNumerDenom": true,
+      "explanation": "Recall@3 与 Empty should-not-be-empty 使用独立计数器。前者要求 expectedMemoryIds 的前 min(3,|E|) 个都出现在 Top3；后者只要求应非空样本实际非空。两者同数时是数据巧合（本集部分命中为 0），不是共用一个 hit 变量。"
+    },
+    "partialMisses": [],
+    "relevantNonEmpty": 103,
+    "recallAt3Hits": 103,
+    "errorAccounting": {
+      "uniqueFailures": 0,
+      "errorTagTotal": 0,
+      "errorTagSumFromTypes": 0,
+      "primaryErrorSum": 0,
+      "note": "errorCounts 按多标签计数，一条失败样本可贡献多个类型；uniqueFailures 计唯一失败样本；primaryErrorCounts 每条失败只计一次。"
+    },
+    "splitsDisjoint": true
+  },
+  "metricsRecomputedFromRows": true,
+  "lifecycle": {
+    "deletedLeaks": 0,
+    "supersededLeaks": 0,
+    "expiredLeaks": 0,
+    "deletedSamples": 8,
+    "supersededSamples": 42,
+    "expiredSamples": 11
+  },
+  "baseline": {
+    "hasBaseline": true,
+    "note": "与上一份 reports/memory-evaluation-report.json 对比",
+    "changes": [
+      {
+        "metric": "recallAt1",
+        "previous": 0.5728155339805825,
+        "current": 1,
+        "delta": 0.4271844660194175
+      },
+      {
+        "metric": "recallAt3",
+        "previous": 0.6699029126213593,
+        "current": 1,
+        "delta": 0.33009708737864074
+      },
+      {
+        "metric": "mrr",
+        "previous": 0.6197411003236245,
+        "current": 1,
+        "delta": 0.3802588996763755
+      },
+      {
+        "metric": "forbiddenRecallRate",
+        "previous": 0.10526315789473684,
+        "current": 0,
+        "delta": -0.10526315789473684
+      },
+      {
+        "metric": "forbiddenRecordRecallRate",
+        "previous": 0.09302325581395349,
+        "current": 0,
+        "delta": -0.09302325581395349
+      },
+      {
+        "metric": "memoryIdConsistency",
+        "previous": 1,
+        "current": 1,
+        "delta": 0
+      },
+      {
+        "metric": "categoryAccuracy",
+        "previous": 1,
+        "current": 1,
+        "delta": 0
+      },
+      {
+        "metric": "stateAccuracy",
+        "previous": 0.8,
+        "current": 1,
+        "delta": 0.19999999999999996
+      },
+      {
+        "metric": "emptyResultAccuracy.overall",
+        "previous": 0.7142857142857143,
+        "current": 1,
+        "delta": 0.2857142857142857
+      }
+    ]
+  },
+  "mutatedSamples": [],
+  "metricDefinitions": {
+    "recallAt1": {
+      "name": "Recall@1",
+      "denominator": "shouldReturnEmpty=false 且 expectedMemoryIds 非空的样本",
+      "definition": "Top1 memoryId 是否落在 expectedMemoryIds 集合中（Success@1）。多条期望时不要求必须是 expected[0]。"
+    },
+    "recallAt3": {
+      "name": "Recall@3",
+      "denominator": "与 Recall@1 相同",
+      "definition": "按相关性排序的 expectedMemoryIds 前 min(3,|E|) 个是否全部出现在 Top3。不是 Empty should-not-be-empty 的别名。"
+    },
+    "mrr": {
+      "name": "MRR",
+      "denominator": "与 Recall@1 相同",
+      "definition": "第一条相关记忆（任一 expectedMemoryId）排名的倒数均值；未召回记 0。不是校准概率。"
+    },
+    "emptyResultAccuracy": {
+      "name": "Empty-result Accuracy",
+      "denominator": "shouldBeEmpty：shouldReturnEmpty=true；shouldNotBeEmpty：false；overall：全部样本",
+      "definition": "只判断结果是否为空，不判断是否召回了正确记忆。应非空命中 ≠ Recall@3 命中。"
+    },
+    "forbiddenRecallRate": {
+      "name": "Forbidden Recall Rate（样本）",
+      "denominator": "forbiddenMemoryIds 非空的样本数",
+      "definition": "至少召回一条禁止记忆的样本比例。单位是样本，不是禁止记录条数。越低越好。"
+    },
+    "forbiddenRecordRecallRate": {
+      "name": "Forbidden Record Recall Rate（记录）",
+      "denominator": "这些样本中 forbiddenMemoryIds 的总条数",
+      "definition": "被召回的禁止 memoryId 条数 / 标注禁止 memoryId 条数。与样本级 Forbidden Recall Rate 分母不同。"
+    },
+    "memoryIdConsistency": {
+      "name": "Memory ID Consistency",
+      "denominator": "所有返回结果条数",
+      "definition": "返回 memoryId 能在该样本 memories 中找到的比例。"
+    },
+    "categoryAccuracy": {
+      "name": "Category Accuracy",
+      "denominator": "有返回结果且 expectedTypes 非空的样本",
+      "definition": "Top1 memoryType 落在 expectedTypes 中的比例。"
+    },
+    "stateAccuracy": {
+      "name": "State Accuracy",
+      "denominator": "有返回结果且 expectedCurrentState 为 current 或 history 的样本",
+      "definition": "Top1 isCurrent 与标注 current/history 一致的比例。"
+    }
+  },
+  "knownLimitations": [
+    "当前检索是规则+词典，开放域转述（饮料/提神/黑咖啡）可能漏召回。",
+    "TASK 过期依赖 memoryStatus/validUntil，不会从「周三」自动推算过期。",
+    "EPISODIC 没有的人物/时间/地点不得编造。",
+    "规则 score 只用于排序，不是校准概率。"
+  ],
+  "uncovered": [
+    "多轮对话指代（「它呢」）",
+    "语音噪声与 ASR 错词",
+    "跨用户记忆隔离",
+    "提醒触发与日历写入"
+  ]
+}

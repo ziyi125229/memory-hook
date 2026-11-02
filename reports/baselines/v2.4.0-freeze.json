@@ -1,0 +1,14 @@
+{
+  "frozenAt": "2026-11-01",
+  "retrievalVersion": "2.4.0",
+  "evalVersion": "2.3.1",
+  "originalGold": "memory-evaluation-dataset.json",
+  "files": {
+    "js/memory-retrieval.js": "76e489e8af44007833a33fcc93aa57dab8e749a08d00a9e49610ad51ae734834",
+    "memory-evaluation-dataset.json": "8594257749c000d88cd97ee22bae7305db99590d7fc747f0a0c7a3cb1d654bed",
+    "reports/baselines/memory-evaluation-report-retrieval-v2.4.0.json": "6a745af502ec0dcbc1c4e99d2eddbf34fdafea86604cee56c10f4214ae7aee71",
+    "reports/baselines/memory-evaluation-report-v2.3.0.json": "408af3bc34b19f0b9850c03eea70b3f75a6a5df55142dbf89e4ed447466fa0b7",
+    "reports/baselines/memory-evaluation-report-v2.3.1.json": "c7cb948e0dbc5e933752429c5ef895de5e97615158d5fbec4cbef79b7e641d16"
+  },
+  "note": "V2.5 must not modify these files. Original holdout is contaminated; see reports/v2.4.0-holdout-contamination.md"
+}

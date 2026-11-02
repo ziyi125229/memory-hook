@@ -7,6 +7,14 @@ const htmlPath = path.join(__dirname, "memory-plugin-demo.html");
 const html = fs.readFileSync(htmlPath, "utf8");
 const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
 
+function loadIife(rel) {
+  const src = fs.readFileSync(path.join(__dirname, rel), "utf8");
+  eval(src);
+}
+loadIife("js/memory-schema.js");
+loadIife("js/memory-write-policy.js");
+loadIife("js/memory-retrieval.js");
+
 const store = {};
 globalThis.localStorage = {
   getItem: (k) => store[k] ?? null,
@@ -92,6 +100,8 @@ eval(
     memories.length = 0;
     currentState = {};
     store["memory-hook-v16"] = JSON.stringify([]);
+    store["memory-hook-v2-decisions"] = JSON.stringify([]);
+    if (globalThis.MemoryHookWritePolicy) globalThis.MemoryHookWritePolicy.resetLogs();
     threadChildren.length = 0;
     aiRepliedForTurn = false;
     voiceDraftActive = false;
@@ -302,12 +312,14 @@ results.push(
 // ---------- Voice Draft ----------
 {
   MH.reset();
-  const onresultBlock = script.slice(
-    script.indexOf("recognition.onresult"),
-    script.indexOf("recognition.onerror")
-  );
+  const voiceNative = fs.readFileSync(path.join(__dirname, "js", "voice-native.js"), "utf8");
+  const voiceBlock = voiceNative.includes("recognition.onresult")
+    ? voiceNative.slice(voiceNative.indexOf("recognition.onresult"), voiceNative.indexOf("recognition.onerror"))
+    : script.includes("recognition.onresult")
+    ? script.slice(script.indexOf("recognition.onresult"), script.indexOf("recognition.onerror"))
+    : script.slice(script.indexOf("function setupVoiceInput"), script.indexOf("setupVoiceInput();") + 80);
   const noAutoSubmit =
-    !/requestSubmit\(/.test(onresultBlock) && /enterVoiceDraft/.test(onresultBlock);
+    !/requestSubmit\(/.test(voiceBlock) && (/enterVoiceDraft/.test(voiceBlock) || /onFinal/.test(voiceBlock));
   results.push({
     id: "V1-语音不自动提交",
     pass: noAutoSubmit,
