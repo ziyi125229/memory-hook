@@ -1194,6 +1194,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="./memory-ui.css" />
 </head>
 <body>
 
@@ -1204,57 +1205,55 @@
   <div class="shell">
     <aside class="sidebar">
       <div class="side-brand">
-        <div class="spark">✦</div>
-        <div class="name">Memory Hook</div>
+        <div class="spark" aria-hidden="true">✦</div>
+        <div><div class="name">Memory Hook</div><div class="brand-note">个人记忆空间</div></div>
       </div>
-      <nav class="side-nav">
-        <a class="active" href="#"><span class="ico">◎</span>记忆空间</a>
-        <a href="#shelfHistoryWrap"><span class="ico">◷</span>对话记录</a>
-        <a href="#shelfHistoryWrap" id="navTrash"><span class="ico">▢</span>回收站</a>
-        <a href="#"><span class="ico">⚙</span>设置</a>
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-link active" type="button" data-page="home"><span class="ico">◈</span>记忆空间</button>
+        <button class="nav-link" type="button" data-page="library"><span class="ico">▦</span>记忆库</button>
+        <button class="nav-link" type="button" data-page="conversations"><span class="ico">◷</span>本次对话</button>
+        <button class="nav-link" type="button" data-page="activity"><span class="ico">↗</span>记忆动态</button>
+        <button class="nav-link" type="button" data-page="trash"><span class="ico">□</span>删除记录</button>
+        <button class="nav-link" type="button" data-open-settings><span class="ico">⚙</span>设置</button>
       </nav>
       <div class="side-foot">
         <div class="side-stat">
-          <div class="n"><span id="statCount">0</span> 条记忆</div>
-          <div class="s">今日新增 · Personal</div>
-          <div class="sparkline" aria-hidden="true"></div>
+          <div class="s">有效记忆</div>
+          <div class="n"><span id="statCount">0</span> <span class="stat-unit">条</span></div>
+          <div class="stat-track" id="statTrack" aria-hidden="true"></div>
+          <div class="s" id="todayCount">今日新增 0 条</div>
         </div>
-        <div class="side-user">
-          <div class="av">Z</div>
-          <div>
-            <div class="who">Ziyi</div>
-            <div class="role">Personal space</div>
-          </div>
-        </div>
+        <div class="side-user"><div class="av">M</div><div><div class="who">我的空间</div><div class="role">本地存储 · 私密</div></div></div>
       </div>
     </aside>
 
     <section class="main">
-      <div class="main-top">
+      <header class="main-top">
         <div class="greet">
+          <div class="top-date" id="todayDate"></div>
           <h1 id="greetTitle">你好</h1>
-          <p id="greetSub">告诉我一件值得以后找回来的事，或问我它现在在哪。</p>
+          <p id="greetSub">让值得记住的事，在需要时重新出现。</p>
         </div>
         <div class="top-right">
-          <span class="status-pill"><i></i> 可以开始</span>
-          <div class="bell" aria-hidden="true">🔔</div>
+          <button class="status-pill" id="modeStatus" type="button" data-open-settings><i></i><span id="modeText">基础模式</span><span aria-hidden="true">⌄</span></button>
+          <button class="icon-button mobile-setting" type="button" data-open-settings aria-label="设置">⚙</button>
         </div>
-      </div>
-
+      </header>
+      <div id="homeContent">
       <div class="composer-wrap">
         <form class="composer" id="form">
           <div class="composer-row">
-            <input id="memory" type="text" placeholder="告诉我一件值得以后找回来的事…" autocomplete="off" enterkeyhint="send" />
-            <button type="button" class="btn-mic" id="mic" title="语音输入（确认后才会记住）">🎙</button>
-            <button type="submit" class="btn-send" id="btnSend" title="记住它">✦</button>
+            <label class="sr-only" for="memory">输入要记住或找回的内容</label>
+            <textarea id="memory" rows="2" placeholder="告诉我一件事，或者找回一段记忆…" autocomplete="off" enterkeyhint="send"></textarea>
+            <div class="composer-actions">
+              <button type="button" class="btn-mic" id="mic" aria-label="语音输入" title="语音输入（确认后才会记住）">🎙</button>
+              <button type="button" class="composer-mode" data-open-settings><span aria-hidden="true">✦</span> <span id="composerModeText">基础理解</span></button>
+              <span class="composer-privacy">记忆保存在本机</span>
+              <button type="submit" class="btn-send" id="btnSend" title="发送" aria-label="发送">↑</button>
+            </div>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:12px">
-            <label><input type="checkbox" id="llmMode"/> AI 理解（实验版）</label>
-            <input type="password" id="llmAccess" placeholder="AI 访问令牌" autocomplete="off" style="max-width:150px;font-size:12px" hidden/>
-            <span id="llmNotice" hidden>仅发送本次输入给 DeepSeek；记忆库留在本机。</span>
-          </div>
-          <p class="hook-status" id="hookStatus">正在记住…</p>
-          <p class="composer-hint">例如：我的护照在妈妈那里｜也可以问：我的护照在哪？</p>
+          <p class="hook-status" id="hookStatus" role="status">正在记住…</p>
+
           <div class="voice-draft" id="voiceDraft">
             <p class="hint">语音已填入，可编辑后再记住。</p>
             <div class="voice-actions">
@@ -1266,22 +1265,32 @@
           <p class="error" id="error"></p>
         </form>
         <div class="examples">
-          <div class="examples-label">试试这样说</div>
+
           <div class="chips" id="exampleChips">
-            <button type="button" class="chip" data-text="我的护照在妈妈那里">📝 护照在妈妈那里</button>
-            <button type="button" class="chip" data-text="充电宝借给小王了">🔋 充电宝借给小王</button>
-            <button type="button" class="chip" data-text="我以后都喝美式">☕️ 记住偏好</button>
-            <button type="button" class="chip" data-text="我的红色钥匙在哪？">🔎 红色钥匙在哪？</button>
+            <button type="button" class="chip" data-text="我的护照在妈妈那里">记住护照的位置</button>
+            <button type="button" class="chip" data-text="充电宝借给小王了">记录物品借出</button>
+            <button type="button" class="chip" data-text="我以后都喝美式">记住咖啡偏好</button>
+            <button type="button" class="chip" data-text="我的红色钥匙在哪？">找回红色钥匙</button>
           </div>
         </div>
-        <div class="shake-hint" id="shakeHint">
+        <div class="shake-hint" id="shakeHint" hidden>
           <span id="shakeHintMain">📱 摇一摇，重新看看记忆碎片</span>
           <span class="shake-hint-sub" id="shakeHintSub" hidden></span>
         </div>
         <button type="button" class="btn-motion" id="btnMotion" hidden>启用摇晃感应</button>
       </div>
 
-      <main class="memory-space" id="memorySpace">
+      <div class="response-dock" id="thread" aria-live="polite"></div>
+      <section class="memory-heading">
+        <div><h2>我的记忆</h2><p id="memorySubtitle">最近记录与当前有效记忆</p></div>
+        <div class="view-toggle" role="group" aria-label="浏览模式">
+          <button type="button" id="viewGrid" aria-pressed="true">▦ 管理</button>
+          <button type="button" id="viewSpace" aria-pressed="false">◌ 空间</button>
+        </div>
+      </section>
+      <div class="category-strip" id="categoryStrip" aria-label="记忆分类"></div>
+      <div id="memoryGrid" class="memory-grid"></div>
+      <main class="memory-space" id="memorySpace" hidden>
         <div class="space-label" aria-hidden="true">MEMORY SPACE</div>
         <div class="ghost-layer" aria-hidden="true">
           <div class="ghost g1"></div>
@@ -1307,16 +1316,47 @@
           <ul class="hist-list" id="shelfHistory"></ul>
         </details>
 
-        <div class="response-dock" id="thread" aria-live="polite"></div>
-
         <div class="shake-bar" id="shakeBar">
           <button type="button" class="btn-shake" id="btnShake">✦ 再摇一次，重新排列</button>
           <div class="pinch-hint">双指捏合可整理碎片</div>
         </div>
       </main>
+      </div>
+      <section id="secondaryPage" class="secondary-page" hidden>
+        <div class="secondary-head"><h2 id="pageTitle"></h2><p id="pageDescription"></p></div>
+        <div id="libraryControls" class="library-controls" hidden>
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="memorySearch" type="search" placeholder="搜索记忆原文、对象或内容" aria-label="搜索记忆"/></label>
+          <select id="statusFilter" aria-label="记忆状态"><option value="ALL">全部状态</option><option value="ACTIVE">当前有效</option><option value="SUPERSEDED">历史版本</option><option value="EXPIRED">已过期</option></select>
+          <select id="sortFilter" aria-label="排序"><option value="recent">最近更新</option><option value="old">最早更新</option></select>
+        </div>
+        <div id="libraryCategories" class="category-strip" hidden></div>
+        <div id="pageBody"></div>
+      </section>
+      <nav class="mobile-nav" aria-label="移动端导航">
+        <button type="button" data-page="home" class="active"><span>◈</span>空间</button>
+        <button type="button" data-page="library"><span>▦</span>记忆库</button>
+        <button type="button" data-page="conversations"><span>◷</span>对话</button>
+        <button type="button" data-page="activity"><span>↗</span>动态</button>
+        <button type="button" data-page="trash"><span>□</span>删除</button>
+      </nav>
     </section>
   </div>
 
+  <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><div><h2 id="settingsTitle">记忆设置</h2><p>选择记忆理解方式</p></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭设置">×</button></div>
+    <div class="settings-option"><div><strong>AI 理解</strong><p>使用服务端 DeepSeek 解析自然语言；写入仍需确认。</p></div><label class="switch"><input type="checkbox" id="llmMode" aria-label="启用 AI 理解"/><span></span></label></div>
+    <div id="llmNotice" class="ai-settings" hidden>
+      <label for="llmAccess">AI 访问令牌</label>
+      <input type="password" id="llmAccess" placeholder="输入部署方提供的访问令牌" autocomplete="off"/>
+      <p>不是 DeepSeek API Key。令牌仅保留在本页会话中；仅发送本次输入或明确补充的内容，完整记忆库留在本机。</p>
+    </div>
+    <div class="settings-option"><div><strong>存储与隐私</strong><p>记忆使用当前浏览器本地存储，不跨设备同步。删除操作会清除内容且无法恢复。</p></div></div>
+    <button type="button" class="primary-button" data-close-dialog>完成</button>
+  </dialog>
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <div class="dialog-head"><div><h2 id="detailTitle">记忆详情</h2><p id="detailType"></p></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭详情">×</button></div>
+    <div id="detailBody"></div>
+  </dialog>
   <div id="hookFlyerRoot" aria-hidden="true"></div>
   <div class="shake-toast" id="shakeToast">记忆碎片在重新排列…</div>
 
@@ -1330,6 +1370,7 @@
   <script src="./js/memory-context.js"></script>
   <script src="./js/memory-query-planner.js"></script>
   <script src="./js/memory-orchestrator.js"></script>
+  <script src="./js/memory-ui.js"></script>
   <script>
     const STORAGE_KEY = "memory-hook-v16";
     const CONFIDENCE_OK = 0.75;
@@ -2424,6 +2465,7 @@
       thread.appendChild(el);
       thread.scrollTop = thread.scrollHeight;
       openEphemeralPanel("dialog");
+      globalThis.MemoryHookUI?.recordResponse(thread);
       return true;
     }
 
@@ -3082,6 +3124,7 @@
 
     /** Single rediscovery entry — button + physical shake both call this. */
     function triggerMemoryRediscovery(strength = 1) {
+      if (globalThis.MemoryHookUI && !globalThis.MemoryHookUI.isSpace()) return;
       return triggerMemoryShake(strength);
     }
 
@@ -3227,6 +3270,7 @@
       if (m.memoryType === "TASK" || m.type === "task") {
         return m.objectValue ? `时间 · ${m.objectValue}` : "任务";
       }
+      if (m.memoryType === "EPISODIC") return m.content || m.originalText || m.object || "经历";
       if (m.person) {
         if (m.status === "lent" || m.event === "lend" || m.type === "lending") return `借给 · ${m.person}`;
         if (m.status === "with_person" || m.event === "possession_transfer" || m.type === "possession") {
@@ -3397,7 +3441,7 @@
       const extraActive = memories.filter((m) => {
         if (!isStoredMemory(m) || m.uncertain || currentIds.has(m.id)) return false;
         if (m.memoryStatus && m.memoryStatus !== "ACTIVE") return false;
-        return m.memoryType === "PROFILE" || m.memoryType === "TASK" || m.type === "profile" || m.type === "task";
+        return m.memoryType === "PROFILE" || m.memoryType === "TASK" || m.type === "profile" || m.type === "task" || (globalThis.MemoryHookUI && m.memoryType === "EPISODIC");
       });
       const currentMems = [...stateMems, ...extraActive].sort(
         (a, b) => new Date(b.timestamp || b.updatedAt) - new Date(a.timestamp || a.updatedAt)
@@ -3442,6 +3486,7 @@
           const layerClass = `layer-${layerName}`;
           return `<div class="frag size-${sp.size} ${tone} ${layerClass} ${dim} ${hi} ${exp} ${entering} ${pulsing} ${awaiting}"
             data-id="${escapeHtml(m.id)}"
+            tabindex="0" role="button" aria-label="${escapeHtml(m.object)}，查看记忆详情"
             data-object="${escapeHtml(m.object)}"
             data-depth="${sp.depth}"
             data-layer="${layerName}"
@@ -3488,6 +3533,7 @@
           }).join("")
         : `<li class="hist-item hist-empty">还没有历史变化。</li>`;
       updateMotionHints();
+      globalThis.MemoryHookUI?.render();
     }
 
     function highlightEntity(entity) {
@@ -3557,9 +3603,9 @@
     const llmAccess = document.getElementById("llmAccess");
     let llmAgent = null;
     llmMode?.addEventListener("change", () => {
-      llmAccess.hidden = !llmMode.checked;
       document.getElementById("llmNotice").hidden = !llmMode.checked;
-      if (!llmMode.checked) { llmAccess.value = ""; llmAgent?.context.clear(); }
+      if (!llmMode.checked) { llmAccess.value = ""; llmAgent?.context.clear(); closeEphemeralPanel(); }
+      globalThis.MemoryHookUI?.modeChanged();
     });
     function getLlmAgent() {
       if (!llmAgent) llmAgent = MemoryHookOrchestrator.create({
@@ -3592,28 +3638,33 @@
     }
     async function runLlmTurn(text) {
       if(!llmAccess.value.trim()){
-        errorEl.textContent="请先输入部署方提供的 AI 访问令牌（不是 DeepSeek API Key）。";
+        errorEl.textContent="请先在设置中输入 AI 访问令牌（不是 DeepSeek API Key）。";
+        globalThis.MemoryHookUI?.openSettings();
         return;
       }
       setHooking(true,"正在理解…");
       const agent=getLlmAgent();
+      const pendingBefore=agent.context.pending;
+      const selectedOption=pendingBefore?.options?.find(o=>text==="选择 "+o.id);
+      const displayText=selectedOption?.label || text;
       const r=await agent.run(text,uid());
       setHooking(false);
       input.value="";
-      appendUser(text);
-      let html=answerBlockHtml(r.answer,null);
-      if(r.options?.length) html+='<div class="clarify-card"><div class="clarify-choices">'+r.options.map(o=>
+      if(r.kind==="DELETED") globalThis.MemoryHookUI?.clearConversation();
+      appendUser(displayText);
+      let html=globalThis.MemoryHookUI?.llmResponse(r,agent.context.pending,text) || answerBlockHtml(r.answer,null);
+      if(!globalThis.MemoryHookUI && r.options?.length) html+='<div class="clarify-card"><div class="clarify-choices">'+r.options.map(o=>
         '<button type="button" class="clarify-chip" data-text="'+escapeHtml("选择 "+o.id)+'">'+escapeHtml(o.label)+'</button>'
       ).join("")+'</div></div>';
-      if(r.evidenceIds?.length){
+      if(!globalThis.MemoryHookUI && r.evidenceIds?.length){
         const rows=r.evidenceIds.map(id=>memories.find(m=>m.id===id&&isStoredMemory(m))).filter(Boolean);
         html+='<details class="explain-trace"><summary>查看记忆依据</summary><div class="explain-body">'+rows.map(m=>
           '<div class="explain-block"><div class="v">'+escapeHtml(m.originalText||m.content||m.object)+'</div><div class="meta">'+escapeHtml(m.id)+'</div></div>'
         ).join("")+'</div></details>';
       }
-      if(r.meta?.source==="deepseek")html+='<div class="muted">AI 理解 · '+escapeHtml(r.meta.model)+' · '+escapeHtml(String(r.meta.elapsedMs))+'ms</div>';
-      if(r.decisions?.length)html+='<details class="explain-trace"><summary>写入决策</summary><div class="explain-body">'+r.decisions.map(d=>escapeHtml(d.action+" · "+d.ruleId)).join("；")+'</div></details>';
-      if(r.legacy){
+      if(!globalThis.MemoryHookUI && r.meta?.source==="deepseek")html+='<div class="muted">AI 理解 · '+escapeHtml(r.meta.model)+' · '+escapeHtml(String(r.meta.elapsedMs))+'ms</div>';
+      if(!globalThis.MemoryHookUI && r.decisions?.length)html+='<details class="explain-trace"><summary>写入决策</summary><div class="explain-body">'+r.decisions.map(d=>escapeHtml(d.action+" · "+d.ruleId)).join("；")+'</div></details>';
+      if(!globalThis.MemoryHookUI && r.legacy){
         // Explicit fallback, never silently execute a mutation after an AI failure.
         html+='<div class="clarify-card">已保留原始输入。关闭 AI 模式后可重新提交。<button type="button" class="clarify-chip" data-text="'+escapeHtml(text)+'" id="llmFallback">使用基础模式</button></div>';
       }
@@ -3632,6 +3683,7 @@
       }
       dismissVoiceDraft();
       submitting = true;
+      globalThis.MemoryHookUI?.setBusy(true);
       try {
         if (llmMode?.checked) {
           await runLlmTurn(text);
@@ -3673,6 +3725,7 @@
         }
 
         if (primary && primary.action === "DELETE") {
+          globalThis.MemoryHookUI?.clearConversation();
           setHooking(false);
           showBriefToast(primary.userMessage || "✓ 已删除");
           render();
@@ -3680,6 +3733,7 @@
         }
 
         if (primary && primary.action === "IGNORE") {
+          globalThis.MemoryHookUI?.recordCapture(text, primary.userMessage || "这次先不写入长期记忆");
           setHooking(false);
           showBriefToast(primary.userMessage || "这次先不写入长期记忆");
           render();
@@ -3710,11 +3764,14 @@
           markSpaceFeedback({ pulseIds: ids.length ? ids : updated.map((m) => m.id) });
           highlightEntity(updated[0].object);
           showBriefToast(primary && primary.userMessage ? `✓ ${primary.userMessage}` : `✓ 已更新：${updated[0].object}`);
+          globalThis.MemoryHookUI?.recordCapture(text, primary?.userMessage || "记忆已更新");
         } else if (created.length) {
           const lead = created[0];
-          await playHookFlyIn(lead);
+          if (!globalThis.MemoryHookUI || globalThis.MemoryHookUI.isSpace()) await playHookFlyIn(lead);
+          else render();
           setHooking(false);
           showBriefToast(primary && primary.userMessage ? `✓ ${primary.userMessage}` : `✓ 已记住：${lead.object}`);
+          globalThis.MemoryHookUI?.recordCapture(text, primary?.userMessage || "记忆已保存");
           for (const m of created.slice(1)) {
             const id = resolveCurrentMemoryId(m.object, m.id);
             markSpaceFeedback({ enterIds: [id] });
@@ -3729,6 +3786,7 @@
         errorEl.textContent = "本次操作未完成，请重试。";
       } finally {
         submitting = false;
+        globalThis.MemoryHookUI?.setBusy(false);
       }
     });
 
@@ -3739,13 +3797,21 @@
       if (!text) return;
       dismissVoiceDraft();
       input.value = text;
-      form.requestSubmit();
+      input.focus();
+      if (!globalThis.MemoryHookUI) form.requestSubmit();
     });
 
     thread.addEventListener("click", (e) => {
       const chip = e.target.closest(".clarify-chip");
       if (!chip) return;
-      if (chip.id === "llmFallback") { llmMode.checked = false; llmAccess.hidden = true; llmAccess.value = ""; document.getElementById("llmNotice").hidden = true; llmAgent?.context.clear(); }
+      if (submitting) return;
+      if (chip.dataset?.pending === "true" && !llmAgent?.context.pending) {
+        closeEphemeralPanel();
+        showBriefToast("本次确认已过期，请重新提交原始内容。", 2400);
+        return;
+      }
+      if (chip.id === "llmFallback") { llmMode.checked = false; llmAccess.value = ""; document.getElementById("llmNotice").hidden = true; llmAgent?.context.clear(); globalThis.MemoryHookUI?.modeChanged(); }
+      if (chip.dataset?.supplement === "true") { input.value = "补充："; input.focus(); return; }
       const text = chip.getAttribute("data-text") || "";
       if (!text) return;
       dismissVoiceDraft();
@@ -3754,6 +3820,11 @@
     });
 
     shelfCurrent.addEventListener("click", (e) => {
+      if (globalThis.MemoryHookUI) {
+        const card = e.target.closest(".frag");
+        if(card) globalThis.MemoryHookUI.openDetail(card.dataset.id);
+        return;
+      }
       const del = e.target.closest(".frag-delete");
       if (del) {
         e.preventDefault();
@@ -3771,6 +3842,12 @@
       const id = frag.dataset.id;
       expandedFragId = expandedFragId === id ? null : id;
       renderShelf();
+    });
+
+    shelfCurrent.addEventListener("keydown", (e) => {
+      if(!globalThis.MemoryHookUI || !["Enter"," "].includes(e.key)) return;
+      const card = e.target.closest(".frag");
+      if(card) { e.preventDefault(); globalThis.MemoryHookUI.openDetail(card.dataset.id); }
     });
 
     document.getElementById("navTrash")?.addEventListener("click", (e) => {
@@ -3922,6 +3999,27 @@
     }
 
     setupVoiceInput();
+
+    globalThis.MemoryHookUI?.init({
+      memories: () => memories,
+      state: () => currentState,
+      input, form,
+      rerender: renderShelf,
+      deleteById: (id) => {
+        if (submitting) return false;
+        const target = memories.find(m => m.id === id && isStoredMemory(m));
+        if (!target) return false;
+        const result = deleteMemoryById(id);
+        llmAgent?.context.clear();
+        closeEphemeralPanel();
+        globalThis.MemoryHookUI.clearConversation();
+        render();
+        return Boolean(result?.deletedIds?.length);
+      },
+      showToast: showBriefToast,
+      clearPending: () => { llmAgent?.context.clear(); closeEphemeralPanel(); },
+      reducedMotion: () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    });
 
     input.addEventListener("input", () => {
       form.classList.toggle("expanded", Boolean(input.value.trim()) || voiceDraftActive);

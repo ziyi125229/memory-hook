@@ -427,3 +427,9 @@ Live evaluator refuses to run without configured key. Test fixtures inject mock 
 - No real API evaluation has been performed in the development environment without credentials. Do not release as stable until live development results, external independent holdout, browser/native acceptance and deployment access controls are verified.
 
 See [V2.7 development and verification report](reports/v2.7/implementation.md).
+
+### V2.7 UI refresh (feature branch)
+
+The V2.7 UI uses a warm, high-contrast personal memory workspace. Management mode lists active memories; Space mode retains spatial rediscovery. The library supports type/status filters, search, sorting and explicit-version details. AI setup lives in Settings, with candidate confirmation, evidence links and local-policy safeguards. Session conversations are not persisted, and deletion records are irreversible tombstones rather than a recoverable trash.
+
+Run `npm run test:ui` for presentation tests, `npm test` for the entire suite, and `npm run dev` to review the page locally. See [UI implementation and validation](reports/v2.7/ui-refresh.md).

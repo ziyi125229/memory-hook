@@ -2,9 +2,9 @@
   "name": "memory-hook",
   "private": true,
   "version": "2.7.0-alpha.1",
-  "description": "Memory Hook \u2014 personal memory space with explainable Write Policy, Retrieval, and Memory Evaluation (Web + Capacitor)",
+  "description": "Memory Hook — personal memory space with explainable Write Policy, Retrieval, and Memory Evaluation (Web + Capacitor)",
   "scripts": {
-    "test": "node regression-tests.mjs && node memory-write-policy-tests.mjs && node memory-retrieval-tests.mjs && node memory-evaluation-tests.mjs && node memory-evaluation-generalization-tests.mjs && npm run test:v27",
+    "test": "node regression-tests.mjs && node memory-write-policy-tests.mjs && node memory-retrieval-tests.mjs && node memory-evaluation-tests.mjs && node memory-evaluation-generalization-tests.mjs && npm run test:v27 && npm run test:ui",
     "test:regression": "node regression-tests.mjs",
     "test:policy": "node memory-write-policy-tests.mjs",
     "test:retrieval": "node memory-retrieval-tests.mjs",
@@ -20,7 +20,8 @@
     "cap:open:android": "npx cap open android",
     "test:v27": "node --test tests/v27.test.mjs",
     "dev": "node --env-file-if-exists=.env server/dev-server.mjs",
-    "evaluate:v27": "node --env-file-if-exists=.env evaluation/v27-evaluate.mjs"
+    "evaluate:v27": "node --env-file-if-exists=.env evaluation/v27-evaluate.mjs",
+    "test:ui": "node --test tests/ui-v27.test.mjs"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.6.8",

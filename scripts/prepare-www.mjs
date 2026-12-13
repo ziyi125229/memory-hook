@@ -27,13 +27,14 @@ for (const file of [demoHtml, motionJs, voiceJs, schemaJs, policyJs, retrievalJs
 
 fs.mkdirSync(jsDir, { recursive: true });
 fs.copyFileSync(demoHtml, path.join(www, "index.html"));
+fs.copyFileSync(path.join(root, "memory-ui.css"), path.join(www, "memory-ui.css"));
 fs.copyFileSync(motionJs, path.join(www, "js", "motion.js"));
 fs.copyFileSync(voiceJs, path.join(www, "js", "voice-native.js"));
 fs.copyFileSync(schemaJs, path.join(www, "js", "memory-schema.js"));
 fs.copyFileSync(policyJs, path.join(www, "js", "memory-write-policy.js"));
 fs.copyFileSync(retrievalJs, path.join(www, "js", "memory-retrieval.js"));
 
-for(const name of ["memory-understanding.js","memory-candidate-adapter.js","memory-context.js","memory-query-planner.js","memory-orchestrator.js"]) {
+for(const name of ["memory-understanding.js","memory-candidate-adapter.js","memory-context.js","memory-query-planner.js","memory-orchestrator.js","memory-ui.js"]) {
   fs.copyFileSync(path.join(root,"js",name),path.join(jsDir,name));
 }
 console.log("Prepared Capacitor webDir:");
