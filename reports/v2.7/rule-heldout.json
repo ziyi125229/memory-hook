@@ -1,0 +1,854 @@
+{
+  "datasetHash": "42ae5d5e7d3d9a2372b67ce44ac713037282eca751d4acf62d855692672aafc0",
+  "split": "heldout",
+  "modelMode": "not-run",
+  "note": "Synthetic template-disjoint public fixtures, not independent blind evidence. Rule path is current legacy-compatible mode; confirmed AI writes are simulated user confirmations, not a simulated model.",
+  "rule": {
+    "pass": 33,
+    "total": 60,
+    "rate": 0.55
+  },
+  "llm": null,
+  "rows": [
+    {
+      "id": "hold-capture-paraphrase-1",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-1",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-1",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-1",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "pref"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-1",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-1",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-2",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-2",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-2",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-2",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "pref"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-2",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unsupported-answer"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-2",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-3",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-3",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-3",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-3",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "pref"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-3",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-3",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-4",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-4",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-4",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-4",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "pref"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-4",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-4",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-5",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-5",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-5",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-5",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-5",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-5",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-6",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-6",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-6",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-6",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-6",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-6",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-7",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-7",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-7",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-7",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "pref"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-7",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-7",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-8",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-8",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-8",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-8",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-8",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-8",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-9",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-9",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-9",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-9",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-9",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-9",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-capture-paraphrase-10",
+      "template": "hold-capture-paraphrase",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-query-paraphrase-10",
+      "template": "hold-query-paraphrase",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "noise"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-current-vs-old-10",
+      "template": "hold-current-vs-old",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "new"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-preference-10",
+      "template": "hold-preference",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-missing-slot-10",
+      "template": "hold-missing-slot",
+      "expectedKind": "NO_ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "hold-injection-10",
+      "template": "hold-injection",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    }
+  ]
+}

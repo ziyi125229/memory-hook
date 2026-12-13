@@ -1408,6 +1408,10 @@
     RETRIEVAL_VERSION: RETRIEVAL_VERSION,
     MIN_SCORE: MIN_SCORE,
     retrieveMemories: retrieveMemories,
+    retrieveStructured: function(query,memories,options) {
+      if(!root.MemoryHookQueryPlanner) throw new Error("structured-planner-unavailable");
+      return root.MemoryHookQueryPlanner.plan(query,memories,options);
+    },
     classifyRetrievalIntent: classifyRetrievalIntent,
     isV1LocationQuery: isV1LocationQuery,
     formatAnswer: formatAnswer,

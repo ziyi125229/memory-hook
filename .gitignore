@@ -10,3 +10,5 @@ android/
 dist/
 www/
 *.log
+
+!.env.example

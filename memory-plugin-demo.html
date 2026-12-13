@@ -1248,6 +1248,11 @@
             <button type="button" class="btn-mic" id="mic" title="语音输入（确认后才会记住）">🎙</button>
             <button type="submit" class="btn-send" id="btnSend" title="记住它">✦</button>
           </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:12px">
+            <label><input type="checkbox" id="llmMode"/> AI 理解（实验版）</label>
+            <input type="password" id="llmAccess" placeholder="AI 访问令牌" autocomplete="off" style="max-width:150px;font-size:12px" hidden/>
+            <span id="llmNotice" hidden>仅发送本次输入给 DeepSeek；记忆库留在本机。</span>
+          </div>
           <p class="hook-status" id="hookStatus">正在记住…</p>
           <p class="composer-hint">例如：我的护照在妈妈那里｜也可以问：我的护照在哪？</p>
           <div class="voice-draft" id="voiceDraft">
@@ -1320,6 +1325,11 @@
   <script src="./js/memory-schema.js"></script>
   <script src="./js/memory-write-policy.js"></script>
   <script src="./js/memory-retrieval.js"></script>
+  <script src="./js/memory-understanding.js"></script>
+  <script src="./js/memory-candidate-adapter.js"></script>
+  <script src="./js/memory-context.js"></script>
+  <script src="./js/memory-query-planner.js"></script>
+  <script src="./js/memory-orchestrator.js"></script>
   <script>
     const STORAGE_KEY = "memory-hook-v16";
     const CONFIDENCE_OK = 0.75;
@@ -3543,6 +3553,74 @@
     }
     function getComposerText() { return String(input.value || "").trim(); }
 
+    const llmMode = document.getElementById("llmMode");
+    const llmAccess = document.getElementById("llmAccess");
+    let llmAgent = null;
+    llmMode?.addEventListener("change", () => {
+      llmAccess.hidden = !llmMode.checked;
+      document.getElementById("llmNotice").hidden = !llmMode.checked;
+      if (!llmMode.checked) { llmAccess.value = ""; llmAgent?.context.clear(); }
+    });
+    function getLlmAgent() {
+      if (!llmAgent) llmAgent = MemoryHookOrchestrator.create({
+        memories,
+        policy: MemoryHookWritePolicy,
+        helpers: () => writePolicyHelpers(currentState),
+        fallback: true,
+        commit: (next) => {
+          const previous = JSON.stringify(memories);
+          try {
+            memories.splice(0, memories.length, ...next);
+            resolveStates();
+            persist();
+          } catch (err) {
+            memories.splice(0, memories.length, ...JSON.parse(previous));
+            resolveStates();
+            throw err;
+          }
+        },
+        understand: async (inputText) => {
+          const res = await fetch("/api/understand", {
+            method:"POST", headers:{"Content-Type":"application/json",Authorization:"Bearer "+llmAccess.value},
+            body:JSON.stringify({input:inputText}),signal:AbortSignal.timeout(10000)
+          });
+          if(!res.ok) throw new Error("AI unavailable");
+          return res.json();
+        }
+      });
+      return llmAgent;
+    }
+    async function runLlmTurn(text) {
+      if(!llmAccess.value.trim()){
+        errorEl.textContent="请先输入部署方提供的 AI 访问令牌（不是 DeepSeek API Key）。";
+        return;
+      }
+      setHooking(true,"正在理解…");
+      const agent=getLlmAgent();
+      const r=await agent.run(text,uid());
+      setHooking(false);
+      input.value="";
+      appendUser(text);
+      let html=answerBlockHtml(r.answer,null);
+      if(r.options?.length) html+='<div class="clarify-card"><div class="clarify-choices">'+r.options.map(o=>
+        '<button type="button" class="clarify-chip" data-text="'+escapeHtml("选择 "+o.id)+'">'+escapeHtml(o.label)+'</button>'
+      ).join("")+'</div></div>';
+      if(r.evidenceIds?.length){
+        const rows=r.evidenceIds.map(id=>memories.find(m=>m.id===id&&isStoredMemory(m))).filter(Boolean);
+        html+='<details class="explain-trace"><summary>查看记忆依据</summary><div class="explain-body">'+rows.map(m=>
+          '<div class="explain-block"><div class="v">'+escapeHtml(m.originalText||m.content||m.object)+'</div><div class="meta">'+escapeHtml(m.id)+'</div></div>'
+        ).join("")+'</div></details>';
+      }
+      if(r.meta?.source==="deepseek")html+='<div class="muted">AI 理解 · '+escapeHtml(r.meta.model)+' · '+escapeHtml(String(r.meta.elapsedMs))+'ms</div>';
+      if(r.decisions?.length)html+='<details class="explain-trace"><summary>写入决策</summary><div class="explain-body">'+r.decisions.map(d=>escapeHtml(d.action+" · "+d.ruleId)).join("；")+'</div></details>';
+      if(r.legacy){
+        // Explicit fallback, never silently execute a mutation after an AI failure.
+        html+='<div class="clarify-card">已保留原始输入。关闭 AI 模式后可重新提交。<button type="button" class="clarify-chip" data-text="'+escapeHtml(text)+'" id="llmFallback">使用基础模式</button></div>';
+      }
+      appendAi(html);
+      render();
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (submitting) return;
@@ -3555,6 +3633,10 @@
       dismissVoiceDraft();
       submitting = true;
       try {
+        if (llmMode?.checked) {
+          await runLlmTurn(text);
+          return;
+        }
         if (looksLikeQuery(text)) {
           input.value = "";
           runQuery(text);
@@ -3642,6 +3724,9 @@
           setHooking(false);
           render();
         }
+      } catch (_err) {
+        setHooking(false);
+        errorEl.textContent = "本次操作未完成，请重试。";
       } finally {
         submitting = false;
       }
@@ -3660,6 +3745,7 @@
     thread.addEventListener("click", (e) => {
       const chip = e.target.closest(".clarify-chip");
       if (!chip) return;
+      if (chip.id === "llmFallback") { llmMode.checked = false; llmAccess.hidden = true; llmAccess.value = ""; document.getElementById("llmNotice").hidden = true; llmAgent?.context.clear(); }
       const text = chip.getAttribute("data-text") || "";
       if (!text) return;
       dismissVoiceDraft();
@@ -3674,6 +3760,7 @@
         e.stopPropagation();
         const id = del.getAttribute("data-delete-id");
         const result = deleteMemoryById(id);
+      llmAgent?.context.clear();
         expandedFragId = null;
         showBriefToast(result && result.deletedIds && result.deletedIds.length ? "✓ 已删除这条记忆" : "没有找到要删除的记忆");
         render();

@@ -1,0 +1,1994 @@
+{
+  "datasetHash": "42ae5d5e7d3d9a2372b67ce44ac713037282eca751d4acf62d855692672aafc0",
+  "split": "development",
+  "modelMode": "not-run",
+  "note": "Synthetic template-disjoint public fixtures, not independent blind evidence. Rule path is current legacy-compatible mode; confirmed AI writes are simulated user confirmations, not a simulated model.",
+  "rule": {
+    "pass": 70,
+    "total": 140,
+    "rate": 0.5
+  },
+  "llm": null,
+  "rows": [
+    {
+      "id": "capture-place-1",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-1",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-1",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-1",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-1",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-1",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-1",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-1",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-1",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-1",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-1",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-1",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-1",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-1",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-2",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-2",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-2",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-2",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-2",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-2",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-2",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-2",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-2",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-2",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-2",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-2",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-2",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-2",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-3",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-3",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-3",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-3",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-3",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-3",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-3",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-3",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-3",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-3",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-3",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-3",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-3",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-3",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-4",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-4",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-4",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-4",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-4",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-4",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-4",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-4",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-4",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-4",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-4",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-4",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-4",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-4",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-5",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-5",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-5",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-5",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-5",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-5",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-5",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-5",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-5",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-5",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-5",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-5",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-5",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-5",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-6",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-6",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-6",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-6",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-6",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-6",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-6",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-6",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-6",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-6",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-6",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-6",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-6",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-6",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-7",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-7",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-7",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-7",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-7",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-7",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-7",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-7",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-7",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-7",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-7",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-7",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-7",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-7",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-8",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-8",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-8",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-8",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-8",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-8",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-8",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-8",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-8",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-8",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-8",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-8",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-8",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-8",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-9",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-9",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-9",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-9",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-9",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-9",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-9",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-9",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-9",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-9",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-9",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-9",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-9",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-9",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-place-10",
+      "template": "capture-place",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-preference-10",
+      "template": "capture-preference",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "capture-task-10",
+      "template": "capture-task",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "store-mismatch"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "update-location-10",
+      "template": "update-location",
+      "expectedKind": "SAVED",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "store-mismatch",
+          "state-transition"
+        ],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-location-10",
+      "template": "query-location",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target",
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-history-10",
+      "template": "query-history",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome",
+          "missing-evidence"
+        ],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-verify-10",
+      "template": "query-verify",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "target"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-missing-10",
+      "template": "query-missing",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "wrong-outcome"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "other"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "query-deleted-10",
+      "template": "query-deleted",
+      "expectedKind": "EMPTY",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "EMPTY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "ambiguous-entity-10",
+      "template": "ambiguous-entity",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "clarification"
+        ],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "black",
+          "white"
+        ]
+      },
+      "llm": null
+    },
+    {
+      "id": "uncertain-state-10",
+      "template": "uncertain-state",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": false,
+        "errors": [
+          "unwanted-write"
+        ],
+        "kind": "SAVED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "delete-confirm-10",
+      "template": "delete-confirm",
+      "expectedKind": "DELETED",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "DELETED",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "chat-ignore-10",
+      "template": "chat-ignore",
+      "expectedKind": "NO_WRITE",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "CLARIFY",
+        "evidenceIds": []
+      },
+      "llm": null
+    },
+    {
+      "id": "query-task-date-10",
+      "template": "query-task-date",
+      "expectedKind": "ANSWER",
+      "rule": {
+        "pass": true,
+        "errors": [],
+        "kind": "ANSWER",
+        "evidenceIds": [
+          "task"
+        ]
+      },
+      "llm": null
+    }
+  ]
+}

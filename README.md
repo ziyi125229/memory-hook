@@ -6,10 +6,10 @@
 
 让用户拥有一个随时可调用的个人记忆层。
 
-当前代码版本：**V2.6.0（泛化检索与安全边界）**。V2.4.0 闭集快照与 V2.5.0 泛化基线均保留，不被覆盖。  
+当前分支版本：**V2.7.0-alpha.1（真实 LLM 接入实验版）**；以下历史说明记录 V2.6.0（泛化检索与安全边界）。V2.4.0 闭集快照与 V2.5.0 泛化基线均保留，不被覆盖。
 GitHub Release 仍以 [v1.6.2](https://github.com/ziyi125229/memory-hook/releases/tag/v1.6.2) 为已发布基线；V2 是在该基线上的增量改造。
 
-> **定位说明：** Memory Hook 是规则驱动的记忆原型，不是接入真实 LLM 的长期记忆产品。Write Policy 与 Retrieval 输出的都是可解释的规则分数，不是校准概率，也不是模型“记住了你”。评测报告里的 Recall/MRR 才是效果指标，不要把检索 `score` 当成准确率。
+> **定位说明：** V2.6 是规则驱动的记忆原型。V2.7 实验分支新增可选真实 LLM 接入（需配置后端凭据，未经真实模型评测），默认仍使用规则模式。Write Policy 与 Retrieval 输出的都是可解释的规则分数，不是校准概率，也不是模型“记住了你”。评测报告里的 Recall/MRR 才是效果指标，不要把检索 `score` 当成准确率。
 
 ## Demo
 
@@ -379,3 +379,51 @@ Write Policy 测试提供完整的初始记忆、输入、期望动作、目标 
 - GitHub: https://github.com/ziyi125229/memory-hook
 - Demo: https://memory-hook.vercel.app
 - Release: [Memory Hook v1.6.2](https://github.com/ziyi125229/memory-hook/releases/tag/v1.6.2)
+
+---
+
+## V2.7.0-alpha.1 — LLM Understanding (experimental branch)
+
+**Status:** implementation with a real DeepSeek HTTP provider and strict structured output validation. The default mode remains V2.6 rule mode. No live-model result is claimed until a configured deployment and live evaluation have been verified.
+
+### Run locally (Node 22+)
+
+    cp .env.example .env
+    # Set LLM_ENABLED=true, DEEPSEEK_API_KEY and a separate random MEMORY_HOOK_ACCESS_TOKEN.
+    npm run dev
+    # open http://127.0.0.1:3000
+    npm test
+    npm run prepare:www
+
+In the page, enable **AI 理解（实验版）**, enter the separate access token (NOT the DeepSeek key), and send a message. The access token stays in the page session and the key stays server-side. For Vercel Preview, set the same variables in the project's Preview environment and deploy this branch; /api/understand is the server function. The native Capacitor build retains rule mode; remote API/base URL integration is not part of this alpha.
+
+The user explicitly opts in to sending the current text to DeepSeek; when they explicitly type “补充：…”, the original pending message plus supplement is sent. No complete memory library is uploaded. Selection/confirmation is handled locally. Use synthetic data on previews. Server access token, input/output length limits and per-instance rate limits are implemented; public multi-user deployment still requires shared quotas, authentication and tenancy isolation.
+
+### Architecture
+
+- server/deepseek-provider.mjs: real Chat Completions JSON mode with thinking disabled; configurable model/timeout; strict validation. See [official JSON mode](https://api-docs.deepseek.com/guides/json_mode/).
+- js/memory-understanding.js: shared protocol validator, rejects unexpected fields/actions/IDs, malformed query plans and non-source spans.
+- js/memory-candidate-adapter.js: literal evidence validation, conservative temporal/uncertainty checks, candidate adaptation to legacy schema.
+- js/memory-orchestrator.js / js/memory-context.js: preview/confirmation before any AI write, explicit supplements, 2-minute clarification expiry, stale-target checks, session request deduplication and optional fallback to legacy mode.
+- js/memory-write-policy.js: new validated-candidate policy entry; calls existing executor, prevents unrelated profile overwrite or conflicting batch proposals.
+- js/memory-query-planner.js: structured candidate lookup and lifecycle constraints; deterministic evidence-only response. Existing retrieveMemories() remains unchanged for rule mode.
+- evaluation/: 200 new synthetic cases, template-disjoint 140 development / 60 heldout, checksum manifest, rule baseline and opt-in live evaluator. Public same-author heldout is not a truly independent blind set. No existing data/report is overwritten.
+
+### Evaluation commands
+
+    npm run evaluate:v27                        # rule baseline, development
+    npm run evaluate:v27 -- --heldout           # rule baseline, heldout
+    npm run evaluate:v27 -- --live              # real DeepSeek calls; incurs usage
+    npm run evaluate:v27 -- --live --heldout    # only after freezing prompt/model
+
+Live evaluator refuses to run without configured key. Test fixtures inject mock network responses and only assert workflow behavior, not LLM precision/recall. Live evaluations are reported separately from rule baselines.
+
+### Alpha limitations / release gate
+
+- Confirmation is mandatory for all LLM writes (including new memories) until extraction accuracy is established. Mixed capture + query is split by asking user to submit separately. Freeform cross-turn pronouns and semantic correction selection beyond explicit supplement/selection are not complete.
+- Query planner is conservative lexical/structured filtering with model aliases, not vector search; semantic candidates can still be wrong. Historical and date queries are limited to supported filters; no unsupported slot is invented. Relative task dates are normalized only for explicit supported expressions.
+- Grounded replies are deterministic templates in this release; free-form LLM answer generation is deferred. Delete requires a unique explicit target and confirmation; a current state with older history is not directly deleted via AI.
+- Request idempotency is session-local, not durable across tabs/reload. No cross-device sync. Shared quota and multi-user security not production-ready.
+- No real API evaluation has been performed in the development environment without credentials. Do not release as stable until live development results, external independent holdout, browser/native acceptance and deployment access controls are verified.
+
+See [V2.7 development and verification report](reports/v2.7/implementation.md).

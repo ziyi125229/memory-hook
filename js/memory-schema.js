@@ -90,6 +90,10 @@
     out.object = "";
     out.objectValue = null;
     out.tags = [];
+    delete out.due;
+    delete out.taskKey;
+    delete out.validFrom;
+    delete out.validUntil;
     out.location = null;
     out.person = null;
     out.event = null;

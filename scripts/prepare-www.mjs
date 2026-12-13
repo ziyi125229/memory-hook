@@ -33,6 +33,9 @@ fs.copyFileSync(schemaJs, path.join(www, "js", "memory-schema.js"));
 fs.copyFileSync(policyJs, path.join(www, "js", "memory-write-policy.js"));
 fs.copyFileSync(retrievalJs, path.join(www, "js", "memory-retrieval.js"));
 
+for(const name of ["memory-understanding.js","memory-candidate-adapter.js","memory-context.js","memory-query-planner.js","memory-orchestrator.js"]) {
+  fs.copyFileSync(path.join(root,"js",name),path.join(jsDir,name));
+}
 console.log("Prepared Capacitor webDir:");
 console.log("  www/index.html  ← memory-plugin-demo.html");
 console.log("  www/js/motion.js ← js/motion.js");

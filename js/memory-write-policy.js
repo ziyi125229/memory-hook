@@ -1145,6 +1145,7 @@
     base.timestamp = base.timestamp || now;
     base.writeOrder = nextWriteOrder();
     base.writtenByPolicy = POLICY_VERSION;
+    if(candidate.parserSource === "llm") base.source = "ai";
     if (decision && decision.targetMemoryId) base.supersedesId = decision.targetMemoryId;
     if (candidate.validFrom) base.validFrom = candidate.validFrom;
     if (candidate.validUntil) base.validUntil = candidate.validUntil;
@@ -1271,6 +1272,11 @@
         target.predicate = candidate.predicate || target.predicate;
         target.taskKey = candidate.taskKey || target.taskKey || canonicalValue(target.subject);
         target.due = candidate.due || dueOf(candidate);
+        if(candidate.parserSource==="llm"){
+          if(candidate.validUntil) target.validUntil=candidate.validUntil;
+          else delete target.validUntil;
+          target.source="ai";
+        }
         target.content = candidate.content || target.content;
         target.originalText = candidate.content || target.originalText;
         target.tags = candidate.tags && candidate.tags.length ? candidate.tags.slice() : target.tags;
@@ -1336,6 +1342,57 @@
     };
   }
 
+  // V2.7: validated proposals enter the same policy executor. Plan against a
+  // snapshot first; do not partially commit a batch that requires clarification.
+  function applyValidatedCandidates(input, candidates, memories, options) {
+    var opts = options || {};
+    var working = JSON.parse(JSON.stringify(memories));
+    var decisions = [], results = [], planned = [];
+    var clarify = function(reason) {
+      var d = makeDecision({action:"CLARIFY",ruleId:"llm-candidate-guard",reason:reason,
+        clarifyQuestion:"我还不能安全确认这次记忆操作，请明确对象和要记录的内容。"},input);
+      recordLog(d);
+      return {flow:"write-policy",decisions:[d],candidates:[],results:[],primary:d};
+    };
+    if (!Array.isArray(candidates) || !candidates.length || looksLikeDelete(input) || looksLikeTranslation(input)) return clarify("候选为空或操作需要独立流程。");
+    var signatures = {};
+    for (var i=0;i<candidates.length;i++) {
+      var c=candidates[i];
+      // Do not accept caller-supplied actions, IDs or model scores.
+      if (!c || c.parserSource!=="llm" || !c.subject || !c.content || !String(input).includes(c.content)) return clarify("记忆候选缺少原文证据。");
+      var sig=c.memoryType+"|"+c.subject+"|"+(c.memoryType==="STATE"?"state":c.predicate+"|"+scopeKey(c));
+      if (signatures[sig]) return clarify("同轮有重复或冲突的候选。");
+      signatures[sig]=true;
+      var d=decideOne(c,c.content,working,opts);
+      if(c.memoryType==="STATE") {
+        var active=findStateTargets(c,working,opts).filter(function(m){return m.memoryStatus==="ACTIVE"||m.isCurrent;});
+        if(active.length>1) return clarify("多个当前状态匹配。");
+      }
+      // The legacy PROFILE rule can update unrelated preferences in the
+      // same scope. For LLM candidates only permit explicit correction of
+      // a uniquely identified prior value/name; independent preferences coexist.
+      if(c.memoryType==="PROFILE" && d.action==="UPDATE") {
+        var target=working.find(function(m){return m.id===d.targetMemoryId;});
+        var old=target && String(target.objectValue||target.object||"");
+        var explicitlyNamed=target && c.predicate==="named" && target.predicate==="named" && target.subject===c.subject && looksLikeCorrection(c.content);
+        if(!(target && looksLikeCorrection(c.content) && ((old && c.content.includes(old))||explicitlyNamed))) {
+          if(looksLikeCorrection(c.content)) return clarify("未明确指出被替换的旧偏好。");
+          d=makeDecision({action:"WRITE",memoryType:c.memoryType,ruleId:"profile-independent-write",reason:"独立偏好不覆盖已有记忆。",userMessage:"好的，我记住了。"},input);
+        }
+      }
+      if(d.action==="CLARIFY") return clarify(d.reason);
+      if(d.action==="UPDATE" && !working.some(function(m){return m.id===d.targetMemoryId && m.memoryStatus!=="DELETED";})) return clarify("更新目标不存在。");
+      planned.push({decision:d,candidate:c});
+    }
+    // No asynchronous work occurs between planning and execution.
+    for(var j=0;j<planned.length;j++){
+      var p=planned[j];
+      decisions.push(p.decision);
+      results.push(executeMemoryDecision(p.decision,p.candidate,memories,opts));
+    }
+    return {flow:"write-policy",decisions:decisions,results:results,candidates:candidates,primary:decisions[0]};
+  }
+
   function persistLogs(storage) {
     var store = storage || (typeof localStorage !== "undefined" ? localStorage : null);
     if (!store || typeof store.setItem !== "function") return;
@@ -1377,6 +1434,7 @@
     executeMemoryDecision: executeMemoryDecision,
     executeDelete: executeDelete,
     applyWritePolicy: applyWritePolicy,
+    applyValidatedCandidates: applyValidatedCandidates,
     persistLogs: persistLogs,
     loadLogs: loadLogs,
     resetLogs: resetLogs,

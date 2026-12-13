@@ -1,0 +1,8 @@
+{
+  "sha256": "42ae5d5e7d3d9a2372b67ce44ac713037282eca751d4acf62d855692672aafc0",
+  "samples": 200,
+  "development": 140,
+  "heldout": 60,
+  "templateDisjoint": true,
+  "independentBlind": false
+}
